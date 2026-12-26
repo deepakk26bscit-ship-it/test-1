@@ -62,6 +62,7 @@ class BrowseScreen extends StatefulWidget {
 
 class _BrowseScreenState extends State<BrowseScreen> {
   String _selectedCategory = 'All';
+  String _selectedRegion = 'All Regions';
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
 
@@ -80,12 +81,14 @@ class _BrowseScreenState extends State<BrowseScreen> {
     return _allEntries.where((entry) {
       final matchesCategory = _selectedCategory == 'All' ||
           entry.unit.category == _selectedCategory;
+      final matchesRegion = _selectedRegion == 'All Regions' ||
+          entry.system.region == _selectedRegion;
       final matchesQuery = query.isEmpty ||
           entry.unit.name.toLowerCase().contains(query) ||
           entry.system.name.toLowerCase().contains(query) ||
           entry.system.region.toLowerCase().contains(query) ||
           entry.unit.category.toLowerCase().contains(query);
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesRegion && matchesQuery;
     }).toList();
   }
 
@@ -198,7 +201,41 @@ class _BrowseScreenState extends State<BrowseScreen> {
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: SizedBox(
+              height: 40,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: kMeasurementRegions.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final region = kMeasurementRegions[index];
+                  final isSelected = region == _selectedRegion;
+                  return FilterChip(
+                    avatar: Icon(
+                      Icons.place_outlined,
+                      size: 14,
+                      color: isSelected
+                          ? theme.colorScheme.secondary
+                          : theme.colorScheme.onSurfaceVariant,
+                    ),
+                    label: Text(region),
+                    selected: isSelected,
+                    selectedColor:
+                        theme.colorScheme.secondary.withValues(alpha: 0.14),
+                    showCheckmark: false,
+                    onSelected: (_) {
+                      setState(() => _selectedRegion = region);
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
           sliver: SliverToBoxAdapter(
             child: Row(
               children: [
@@ -209,9 +246,13 @@ class _BrowseScreenState extends State<BrowseScreen> {
                   style: theme.textTheme.titleLarge,
                 ),
                 const Spacer(),
-                if (_selectedCategory != 'All')
+                if (_selectedCategory != 'All' ||
+                    _selectedRegion != 'All Regions')
                   TextButton(
-                    onPressed: () => setState(() => _selectedCategory = 'All'),
+                    onPressed: () => setState(() {
+                      _selectedCategory = 'All';
+                      _selectedRegion = 'All Regions';
+                    }),
                     child: const Text('Show All'),
                   )
                 else

@@ -24,6 +24,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedTab = 0;
   String _selectedCategory = 'All';
+  String _selectedRegion = 'All Regions';
   String _systemSearchQuery = '';
   int _spotlightIndex = 0;
   final ScrollController _scrollController = ScrollController();
@@ -34,6 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
     return kMeasurementSystems.where((system) {
       final matchesCategory = _selectedCategory == 'All' ||
           system.categories.contains(_selectedCategory);
+      final matchesRegion = _selectedRegion == 'All Regions' ||
+          system.region == _selectedRegion;
       final matchesQuery = query.isEmpty ||
           system.name.toLowerCase().contains(query) ||
           system.region.toLowerCase().contains(query) ||
@@ -43,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
           system.units.any(
             (unit) => unit.name.toLowerCase().contains(query),
           );
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesRegion && matchesQuery;
     }).toList();
   }
 
@@ -460,6 +463,40 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+        const SliverToBoxAdapter(child: SizedBox(height: 8)),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 42,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              scrollDirection: Axis.horizontal,
+              itemCount: kMeasurementRegions.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final region = kMeasurementRegions[index];
+                final isSelected = region == _selectedRegion;
+                return FilterChip(
+                  avatar: Icon(
+                    Icons.place_outlined,
+                    size: 15,
+                    color: isSelected
+                        ? theme.colorScheme.secondary
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                  label: Text(region),
+                  selected: isSelected,
+                  selectedColor:
+                      theme.colorScheme.secondary.withValues(alpha: 0.14),
+                  checkmarkColor: theme.colorScheme.secondary,
+                  showCheckmark: false,
+                  onSelected: (_) {
+                    setState(() => _selectedRegion = region);
+                  },
+                );
+              },
+            ),
+          ),
+        ),
         if (systems.isEmpty)
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
@@ -492,6 +529,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           setState(() {
                             _systemSearchQuery = '';
                             _selectedCategory = 'All';
+                            _selectedRegion = 'All Regions';
                           });
                         },
                         child: const Text('Reset filters'),
@@ -1165,12 +1203,50 @@ class _SystemCard extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${system.region} • ${system.era}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.secondary
+                                .withValues(alpha: 0.11),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.place_outlined,
+                                size: 12,
+                                color: theme.colorScheme.secondary,
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                system.region,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: theme.colorScheme.secondary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            system.era,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 8),
                     Text(

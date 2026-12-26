@@ -97,5 +97,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 shown'), findsOneWidget);
     expect(find.text('Japanese Shaku-Kanhō'), findsOneWidget);
+
+    // Clear search and test region tag filtering.
+    await tester.enterText(searchField, '');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('South Asia').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('South Asia').first);
+    await tester.pumpAndSettle();
+    expect(find.text('1 shown'), findsOneWidget);
+    expect(find.text('Ancient Indian (Hasta & Yojana)'), findsOneWidget);
   });
 }

@@ -12,6 +12,17 @@ const List<String> kMeasurementCategories = [
   'Navigation',
 ];
 
+const List<String> kMeasurementRegions = [
+  'All Regions',
+  'South Asia',
+  'East Asia',
+  'North Africa',
+  'Mediterranean',
+  'Europe & Atlantic',
+  'Global Seas',
+  'Global Heritage',
+];
+
 const List<UnitSpotlight> kUnitSpotlights = [
   UnitSpotlight(
     unitName: '1 Hasta',

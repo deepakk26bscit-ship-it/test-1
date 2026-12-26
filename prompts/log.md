@@ -63,3 +63,9 @@ Add practical examples showing how a traditional measurement was used in daily l
 ```text
 Include clear illustrations to help explain each measurement.
 ```
+
+## Prompt 11 — 2026-12-26T12:50:54+05:30
+
+```text
+Add region tags so learners can explore measurements from different communities.
+```
