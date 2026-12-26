@@ -78,6 +78,12 @@ void main() {
     expect(find.text('Saved Collection'), findsOneWidget);
     expect(find.text('1 measurement saved'), findsOneWidget);
     expect(find.text('Royal Cubit'), findsOneWidget);
+    expect(find.text('Recent'), findsOneWidget);
+    expect(find.text('A–Z'), findsOneWidget);
+    expect(find.text('Category'), findsOneWidget);
+    expect(find.text('Region'), findsOneWidget);
+    await tester.tap(find.text('A–Z'));
+    await tester.pumpAndSettle();
 
     // Open the Browse tab directly from Saved.
     await tester.tap(find.text('Browse'));

@@ -81,3 +81,9 @@ Create filters for region,measurement type, and historical period.
 ```text
 Let users save measurements to a personal collection.
 ```
+
+## Prompt 14 — 2026-12-26T13:05:29+05:30
+
+```text
+Add a saved-items screen with option to sort and remove discoveries.
+```

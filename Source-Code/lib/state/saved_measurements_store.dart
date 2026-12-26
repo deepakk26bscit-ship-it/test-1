@@ -37,6 +37,12 @@ class SavedMeasurementsStore extends ChangeNotifier {
     }
   }
 
+  void restore(MeasurementSystem system, MeasurementUnit unit) {
+    if (_savedKeys.add(keyFor(system, unit))) {
+      notifyListeners();
+    }
+  }
+
   void clearAll() {
     if (_savedKeys.isNotEmpty) {
       _savedKeys.clear();
