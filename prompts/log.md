@@ -117,3 +117,9 @@ Show quiz feedback with a brief explanation after each answer.
 ```text
 Add progress tracking for explored topics and completed quizzes.
 ```
+
+## Prompt 20 — 2026-12-26T15:04:59+05:30
+
+```text
+Create a simple onboarding flow thatintroduces the app's main features.
+```

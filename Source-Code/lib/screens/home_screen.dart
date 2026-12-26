@@ -17,10 +17,12 @@ class HomeScreen extends StatefulWidget {
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    this.onShowTour,
   });
 
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
+  final VoidCallback? onShowTour;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -333,6 +335,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: _HeaderBar(
               isDarkMode: widget.isDarkMode,
               onToggleTheme: widget.onToggleTheme,
+              onShowTour: widget.onShowTour,
             ),
           ),
         ),
@@ -657,10 +660,12 @@ class _HeaderBar extends StatelessWidget {
   const _HeaderBar({
     required this.isDarkMode,
     required this.onToggleTheme,
+    this.onShowTour,
   });
 
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
+  final VoidCallback? onShowTour;
 
   @override
   Widget build(BuildContext context) {
@@ -701,6 +706,14 @@ class _HeaderBar extends StatelessWidget {
             ],
           ),
         ),
+        if (onShowTour != null) ...[
+          IconButton(
+            tooltip: 'App tour',
+            onPressed: onShowTour,
+            icon: const Icon(Icons.help_outline_rounded),
+          ),
+          const SizedBox(width: 4),
+        ],
         IconButton.filledTonal(
           tooltip: isDarkMode ? 'Switch to light theme' : 'Switch to dark theme',
           onPressed: onToggleTheme,

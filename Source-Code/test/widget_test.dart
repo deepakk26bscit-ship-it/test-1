@@ -7,7 +7,7 @@ void main() {
   testWidgets('Measora home screen renders welcome content and filters', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MeasoraApp());
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
 
     expect(find.text('Measora'), findsOneWidget);
     expect(find.text('WELCOME TO MEASORA'), findsOneWidget);
@@ -153,7 +153,7 @@ void main() {
   testWidgets('Review quiz displays question, feedback, and next button', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MeasoraApp());
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
 
     final startQuiz = find.text('Start');
     await tester.scrollUntilVisible(
@@ -178,7 +178,7 @@ void main() {
   testWidgets('Progress tracker counts explored topics on home screen', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MeasoraApp());
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
 
     await tester.scrollUntilVisible(
       find.text('YOUR PROGRESS'),
@@ -204,5 +204,27 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('1 / 24 explored'), findsOneWidget);
+  });
+
+  testWidgets('Onboarding flow steps through slides into Home', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MeasoraApp());
+
+    expect(find.text('EXPLORE HERITAGE'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('UNDERSTAND CONTEXT'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('LEARN & TRACK'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    expect(find.text('WELCOME TO MEASORA'), findsOneWidget);
   });
 }
