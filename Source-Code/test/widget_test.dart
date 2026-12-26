@@ -30,5 +30,23 @@ void main() {
     expect(find.text('History'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Cultural Context'), 200);
     expect(find.text('Cultural Context'), findsOneWidget);
+
+    // Return home and open the Browse tab.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Browse'));
+    await tester.pumpAndSettle();
+    expect(find.text('Length'), findsOneWidget);
+    expect(find.text('Weight'), findsOneWidget);
+    expect(find.text('Volume'), findsOneWidget);
+    expect(find.text('Time'), findsOneWidget);
+
+    // Filter to Time units.
+    await tester.ensureVisible(find.text('Time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Time'));
+    await tester.pumpAndSettle();
+    expect(find.text('Time Units'), findsOneWidget);
+    expect(find.text('Muhūrta'), findsOneWidget);
   });
 }

@@ -33,3 +33,9 @@ Design a clean,culturally inspired visual style using warm colors and readable t
 ```text
 Add a short introdution explaining how traditional measurements connect to local culture
 ```
+
+## Prompt 6 — 2026-12-26T12:07:59+05:30
+
+```text
+Create a browers screen with categories for length,weight,volume and time
+```

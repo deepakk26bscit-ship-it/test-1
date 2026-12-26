@@ -4,6 +4,7 @@ import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
+import 'browse_screen.dart';
 import 'measurement_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -235,9 +236,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: _selectedTab == 0
-            ? _buildHomeBody(context)
-            : _buildPlaceholderTab(context),
+        child: switch (_selectedTab) {
+          0 => _buildHomeBody(context),
+          1 => const BrowseScreen(),
+          _ => _buildPlaceholderTab(context),
+        },
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedTab,
@@ -251,9 +254,9 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories_rounded),
-            label: 'Systems',
+            icon: Icon(Icons.grid_view_outlined),
+            selectedIcon: Icon(Icons.grid_view_rounded),
+            label: 'Browse',
           ),
           NavigationDestination(
             icon: Icon(Icons.swap_horiz_rounded),
@@ -585,8 +588,8 @@ class _HeroWelcomeCard extends StatelessWidget {
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
-                  const _HeroStatPill(label: '6 Regions'),
-                  const _HeroStatPill(label: '20 Units'),
+                  const _HeroStatPill(label: '7 Regions'),
+                  const _HeroStatPill(label: '24 Units'),
                 ],
               ),
             ],

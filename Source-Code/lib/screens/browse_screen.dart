@@ -1,0 +1,452 @@
+import 'package:flutter/material.dart';
+
+import '../data/measurement_systems.dart';
+import '../models/measurement_system.dart';
+import '../theme/measora_theme.dart';
+import 'measurement_detail_screen.dart';
+
+class _BrowseCategory {
+  const _BrowseCategory({
+    required this.name,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+  });
+
+  final String name;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+}
+
+class _UnitEntry {
+  const _UnitEntry({required this.system, required this.unit});
+
+  final MeasurementSystem system;
+  final MeasurementUnit unit;
+}
+
+const List<_BrowseCategory> _coreCategories = [
+  _BrowseCategory(
+    name: 'Length',
+    subtitle: 'Span, stride & craft',
+    icon: Icons.straighten_rounded,
+    color: MeasoraTheme.terracotta,
+  ),
+  _BrowseCategory(
+    name: 'Weight',
+    subtitle: 'Seeds, stones & balance',
+    icon: Icons.balance_outlined,
+    color: MeasoraTheme.peacockTeal,
+  ),
+  _BrowseCategory(
+    name: 'Volume',
+    subtitle: 'Vessels, grain & pour',
+    icon: Icons.local_drink_outlined,
+    color: Color(0xFF3A5A78),
+  ),
+  _BrowseCategory(
+    name: 'Time',
+    subtitle: 'Sun, water & watches',
+    icon: Icons.schedule_outlined,
+    color: MeasoraTheme.antiqueBrass,
+  ),
+];
+
+class BrowseScreen extends StatefulWidget {
+  const BrowseScreen({super.key});
+
+  @override
+  State<BrowseScreen> createState() => _BrowseScreenState();
+}
+
+class _BrowseScreenState extends State<BrowseScreen> {
+  String _selectedCategory = 'All';
+  String _searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+
+  List<_UnitEntry> get _allEntries {
+    final entries = <_UnitEntry>[];
+    for (final system in kMeasurementSystems) {
+      for (final unit in system.units) {
+        entries.add(_UnitEntry(system: system, unit: unit));
+      }
+    }
+    return entries;
+  }
+
+  List<_UnitEntry> get _filteredEntries {
+    final query = _searchQuery.trim().toLowerCase();
+    return _allEntries.where((entry) {
+      final matchesCategory = _selectedCategory == 'All' ||
+          entry.unit.category == _selectedCategory;
+      final matchesQuery = query.isEmpty ||
+          entry.unit.name.toLowerCase().contains(query) ||
+          entry.system.name.toLowerCase().contains(query) ||
+          entry.system.region.toLowerCase().contains(query) ||
+          entry.unit.category.toLowerCase().contains(query);
+      return matchesCategory && matchesQuery;
+    }).toList();
+  }
+
+  int _countForCategory(String category) {
+    return _allEntries.where((entry) => entry.unit.category == category).length;
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _toggleCategory(String category) {
+    setState(() {
+      _selectedCategory = _selectedCategory == category ? 'All' : category;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final results = _filteredEntries;
+
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Browse',
+                  style: theme.textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Explore traditional units by length, weight, volume, and time.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _searchController,
+                  onChanged: (value) => setState(() => _searchQuery = value),
+                  decoration: InputDecoration(
+                    hintText: 'Search units, regions, or systems...',
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            tooltip: 'Clear search',
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: theme.cardTheme.color,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _coreCategories.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.45,
+              ),
+              itemBuilder: (context, index) {
+                final category = _coreCategories[index];
+                final isSelected = _selectedCategory == category.name;
+                final count = _countForCategory(category.name);
+                return _CategoryCard(
+                  category: category,
+                  count: count,
+                  isSelected: isSelected,
+                  onTap: () => _toggleCategory(category.name),
+                );
+              },
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Text(
+                  _selectedCategory == 'All'
+                      ? 'All Traditional Units'
+                      : '$_selectedCategory Units',
+                  style: theme.textTheme.titleLarge,
+                ),
+                const Spacer(),
+                if (_selectedCategory != 'All')
+                  TextButton(
+                    onPressed: () => setState(() => _selectedCategory = 'All'),
+                    child: const Text('Show All'),
+                  )
+                else
+                  Text(
+                    '${results.length} units',
+                    style: theme.textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+        ),
+        if (results.isEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
+            sliver: SliverToBoxAdapter(
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.search_off_rounded,
+                        size: 36,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'No matching measurements found',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Try another category or clear your search term.',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+            sliver: SliverList.separated(
+              itemCount: results.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final entry = results[index];
+                return _BrowseUnitTile(
+                  entry: entry,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => MeasurementDetailScreen(
+                          system: entry.system,
+                          unit: entry.unit,
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({
+    required this.category,
+    required this.count,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final _BrowseCategory category;
+  final int count;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      color: isSelected
+          ? category.color.withValues(alpha: 0.14)
+          : theme.cardTheme.color,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: isSelected ? category.color : theme.colorScheme.outlineVariant,
+          width: isSelected ? 1.8 : 1.0,
+        ),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: category.color.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Icon(
+                      category.icon,
+                      color: category.color,
+                      size: 20,
+                    ),
+                  ),
+                  Text(
+                    '$count',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: category.color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.name,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    category.subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BrowseUnitTile extends StatelessWidget {
+  const _BrowseUnitTile({
+    required this.entry,
+    required this.onTap,
+  });
+
+  final _UnitEntry entry;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: entry.system.accentColor.withValues(alpha: 0.13),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  entry.system.icon,
+                  color: entry.system.accentColor,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      entry.unit.name,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${entry.system.region} • ${entry.unit.category}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: entry.system.accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  entry.unit.metricEquivalent,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: entry.system.accentColor,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

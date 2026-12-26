@@ -7,6 +7,7 @@ const List<String> kMeasurementCategories = [
   'Length',
   'Weight',
   'Volume',
+  'Time',
   'Area',
   'Navigation',
 ];
@@ -465,6 +466,87 @@ const List<MeasurementSystem> kMeasurementSystems = [
           'Plotting open-ocean voyages on Mercator charts',
           'Defining international aviation distances and speeds (knots)',
           'Setting maritime coastal territorial boundaries',
+        ],
+      ),
+    ],
+  ),
+  MeasurementSystem(
+    id: 'timekeeping',
+    name: 'Traditional Timekeeping',
+    region: 'Global Heritage',
+    era: 'c. 1500 BCE – Present',
+    summary:
+        'Solar, water-clock, and seasonal divisions of the day that guided rituals, agriculture, and night watches.',
+    categories: ['Time'],
+    accentColor: Color(0xFF9C6615),
+    icon: Icons.schedule_outlined,
+    units: [
+      MeasurementUnit(
+        name: 'Muhūrta',
+        category: 'Time',
+        metricEquivalent: '48 min',
+        originNote: 'One-thirtieth of a traditional 24-hour day.',
+        meaning:
+            'A classical Sanskrit time unit equal to 2 ghatis (48 modern minutes), dividing the full day-night cycle into 30 equal intervals.',
+        history:
+            'Referenced in the Vedas, Upanishads, and ancient Indian astronomical texts, the muhūrta helped scholars track celestial transitions alongside water clocks (ghatikā).',
+        culturalContext:
+            'Families across South Asia still consult the sunrise-linked "brahma muhūrta" for quiet morning study, meditation, and planning auspicious community celebrations.',
+        usageExamples: [
+          'Timing dawn meditation and daily routines',
+          'Scheduling traditional festivals and ceremonies',
+          'Dividing temple water-clock schedules evenly',
+        ],
+      ),
+      MeasurementUnit(
+        name: 'Ghati',
+        category: 'Time',
+        metricEquivalent: '24 min',
+        originNote: 'Time for a copper water bowl to fill and sink.',
+        meaning:
+            'One-sixtieth of a full day-night cycle (24 minutes), named after the small perforated pot used in traditional water clocks.',
+        history:
+            'Astronomers placed a calibrated copper bowl onto a larger basin of water; each time it sank, an attendant struck a gong to announce one completed ghati.',
+        culturalContext:
+            'This rhythmic chiming shaped the tempo of courtyards, palaces, and village centers long before mechanical tower clocks arrived.',
+        usageExamples: [
+          'Marking shifts for palace and civic attendants',
+          'Tracking elapsed time during nighttime rituals',
+          'Calculating classical astronomical tables',
+        ],
+      ),
+      MeasurementUnit(
+        name: 'Vigilia (Night Watch)',
+        category: 'Time',
+        metricEquivalent: '≈ 3 hr',
+        originNote: 'One-fourth of the night between sunset and sunrise.',
+        meaning:
+            'Latin for "watchfulness," the vigilia split the dark hours into four equal seasonal watches that stretched in winter and shrank in summer.',
+        history:
+            'Adopted by Roman legions and Mediterranean harbors, watches kept sentries alert through rotation signaled by horn blasts at sundials and water clocks.',
+        culturalContext:
+            'The idea of dividing night into watches entered global literature, maritime ship bells, and everyday speech about "keeping watch."',
+        usageExamples: [
+          'Rotating sentry duties at Roman camps and city gates',
+          'Timing harbor lookout shifts before dawn',
+          'Structuring nocturnal prayers and travelers’ rest',
+        ],
+      ),
+      MeasurementUnit(
+        name: 'Toki',
+        category: 'Time',
+        metricEquivalent: '≈ 2 hr',
+        originNote: 'Traditional Edo-period seasonal double-hour.',
+        meaning:
+            'One of twelve double-hours (six for day, six for night) in traditional Japanese timekeeping, named after the twelve zodiac animals.',
+        history:
+            'During the Edo period, master clockmakers built adjustable brass wadokei clocks whose dials adapted automatically to longer summer days and shorter winter ones.',
+        culturalContext:
+            'Temple bells announced each toki across castle towns, linking urban life directly to the shifting rhythm of sunrise, dusk, and the seasons.',
+        usageExamples: [
+          'Ringing temple bells to mark market opening and dusk',
+          'Describing seasons and hours in classic Edo literature',
+          'Calibrating mechanical Japanese wadokei pillar clocks',
         ],
       ),
     ],
