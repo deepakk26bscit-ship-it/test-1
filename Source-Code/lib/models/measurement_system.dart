@@ -5,6 +5,7 @@ class MeasurementUnit {
     required this.name,
     required this.category,
     required this.metricEquivalent,
+    required this.modernComparison,
     required this.originNote,
     required this.meaning,
     required this.history,
@@ -15,6 +16,7 @@ class MeasurementUnit {
   final String name;
   final String category;
   final String metricEquivalent;
+  final String modernComparison;
   final String originNote;
   final String meaning;
   final String history;

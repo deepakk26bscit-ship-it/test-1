@@ -27,7 +27,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Read history & cultural context'));
     await tester.pumpAndSettle();
+    expect(find.text('Modern Comparison'), findsOneWidget);
     expect(find.text('Meaning & Definition'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('History'), 200);
     expect(find.text('History'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Cultural Context'), 200);
     expect(find.text('Cultural Context'), findsOneWidget);

@@ -45,3 +45,9 @@ Create a browers screen with categories for length,weight,volume and time
 ```text
 Add search so learners can find measurement systems by name,region, or category.
 ```
+
+## Prompt 8 — 2026-12-26T12:33:43+05:30
+
+```text
+Show a simple modern-unit comparison for each traditional measurement.
+```

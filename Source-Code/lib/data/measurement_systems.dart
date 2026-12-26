@@ -67,6 +67,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Angula',
         category: 'Length',
         metricEquivalent: '≈ 1.9 cm',
+        modernComparison: 'About ¾ inch — roughly the width of a standard thumb.',
         originNote: 'Width of a single finger joint.',
         meaning:
             'Derived from the Sanskrit word for "finger" or "digit," the angula represents the breadth of a person’s middle finger joint.',
@@ -84,6 +85,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Hasta',
         category: 'Length',
         metricEquivalent: '≈ 45.7 cm',
+        modernComparison: '18 inches (1.5 ft) — about the height of a carry-on backpack.',
         originNote: 'Elbow to middle fingertip (24 angulas).',
         meaning:
             'Meaning "hand" or "forearm" in Sanskrit, one hasta equals the distance from the point of the elbow to the tip of the extended middle finger.',
@@ -101,6 +103,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Ratti',
         category: 'Weight',
         metricEquivalent: '≈ 0.12 g',
+        modernComparison: 'About 0.6 metric carats — lighter than a single staple.',
         originNote: 'Based on the remarkably uniform Abrus precatorius seed.',
         meaning:
             'Named after the glossy red-and-black seed of the Abrus precatorius vine, chosen by nature for its strikingly consistent mass.',
@@ -118,6 +121,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Seer',
         category: 'Volume',
         metricEquivalent: '≈ 0.93 kg / L',
+        modernComparison: 'Just under 1 liter (or 2 lb) — close to a tall carton of milk.',
         originNote: 'Widely used for grain and dry goods across South Asia.',
         meaning:
             'A practical market measure—called "ser" in Hindi and Urdu—designed for scooping everyday staples like rice, wheat, lentils, and milk.',
@@ -148,6 +152,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Sun',
         category: 'Length',
         metricEquivalent: '≈ 3.03 cm',
+        modernComparison: 'About 1.2 inches — close to the diameter of a golf ball.',
         originNote: 'One-tenth of a shaku, common in tailoring and crafts.',
         meaning:
             'One-tenth of a shaku, roughly matching the width of a thumb at the knuckle, making it ideal for fine handwork.',
@@ -165,6 +170,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Shaku',
         category: 'Length',
         metricEquivalent: '≈ 30.3 cm',
+        modernComparison: 'Almost exactly 1 foot (11.9 in) — the length of a school ruler.',
         originNote: 'Traditional carpenter’s primary measure.',
         meaning:
             'Approximately the length of a human foot or the span between the thumb and forefinger; the word shares its root with the classical Chinese "chi."',
@@ -182,6 +188,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Tsubo',
         category: 'Area',
         metricEquivalent: '≈ 3.31 m²',
+        modernComparison: 'About 35.6 sq ft — roughly the size of a compact bathroom.',
         originNote: 'Area of two standard tatami mats placed side by side.',
         meaning:
             'A square area measuring six shaku by six shaku (1 ken × 1 ken), immediately visualizable as the footprint of two tatami mats.',
@@ -199,6 +206,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Gō',
         category: 'Volume',
         metricEquivalent: '≈ 180.4 mL',
+        modernComparison: 'About ¾ of a standard cup (6.1 fl oz) — one rice-cooker scoop.',
         originNote: 'Still the everyday serving cup for rice and sake.',
         meaning:
             'Originally representing the amount of uncooked rice needed to feed one person for a single meal, defined as one-tenth of a shō.',
@@ -229,6 +237,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Digit',
         category: 'Length',
         metricEquivalent: '≈ 1.87 cm',
+        modernComparison: 'About ¾ inch — close to the width of a pencil eraser.',
         originNote: 'Smallest everyday subdivision of a cubit rod.',
         meaning:
             'Known as a "djeba," the digit represented the width of a single human finger and formed the finest common tick mark on Egyptian rulers.',
@@ -246,6 +255,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Palm',
         category: 'Length',
         metricEquivalent: '≈ 7.48 cm',
+        modernComparison: 'Nearly 3 inches — roughly the height of a credit card standing upright.',
         originNote: 'Four digits wide; seven palms form one royal cubit.',
         meaning:
             'Called "shesep," the palm equals the breadth of four closed fingers held tightly together.',
@@ -263,6 +273,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Royal Cubit',
         category: 'Length',
         metricEquivalent: '≈ 52.4 cm',
+        modernComparison: 'About 20.6 inches — just under the width of a standard pillow.',
         originNote: 'Used to lay out temples, canals, and pyramids.',
         meaning:
             'Named "meh nesut," the royal cubit equals the ordinary forearm cubit (6 palms) plus one extra palm—7 palms or 28 digits in total.',
@@ -293,6 +304,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Pes (Foot)',
         category: 'Length',
         metricEquivalent: '≈ 29.6 cm',
+        modernComparison: '11.65 inches — slightly shorter than a modern 12-inch foot.',
         originNote: 'Base unit divided into 12 unciae (inches) or 16 digiti.',
         meaning:
             'Latin for "foot," the pes was Rome’s core linear unit, ingeniously divisible by both 12 (uncia) and 16 (digitus) for easy mental fractions.',
@@ -310,6 +322,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Mille Passus',
         category: 'Length',
         metricEquivalent: '≈ 1.48 km',
+        modernComparison: 'About 0.92 modern miles — an easy 18-minute walk.',
         originNote: 'One thousand double paces — origin of the modern mile.',
         meaning:
             'Literally "one thousand paces," where each pace (passus) counted two full steps—left then right—covering five Roman feet.',
@@ -327,6 +340,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Libra',
         category: 'Weight',
         metricEquivalent: '≈ 328.9 g',
+        modernComparison: 'About 0.72 lb (11.6 oz) — similar to a full can of soda.',
         originNote: 'Source of the abbreviation "lb" for pound.',
         meaning:
             'Derived from the Latin word for "balance scales," the libra represented both a unit of weight and the idea of fair, poised judgment.',
@@ -357,6 +371,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Chain',
         category: 'Length',
         metricEquivalent: '20.12 m',
+        modernComparison: '66 feet (22 yards) — the exact length of a cricket pitch.',
         originNote: 'Gunter’s surveyor chain — also the length of a cricket pitch.',
         meaning:
             'A 66-foot (22-yard) surveying length built from exactly 100 iron links, bridging feet and acres with clever decimal simplicity.',
@@ -374,6 +389,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Stone',
         category: 'Weight',
         metricEquivalent: '6.35 kg',
+        modernComparison: '14 pounds — about the weight of a large bowling ball.',
         originNote: 'Equivalent to 14 pounds, still used in everyday speech.',
         meaning:
             'Originating from calibrated field stones used as counterweights on balance beams across northern Europe.',
@@ -391,6 +407,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Acre',
         category: 'Area',
         metricEquivalent: '≈ 4,047 m²',
+        modernComparison: '43,560 sq ft — roughly ¾ of an American football field.',
         originNote: 'Traditionally the land one yoke of oxen plowed in a day.',
         meaning:
             'From Old English "æcer" (open field), the acre represented a strip of farmland one furlong long by one chain wide—what a team of oxen could till between dawn and dusk.',
@@ -421,6 +438,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Fathom',
         category: 'Navigation',
         metricEquivalent: '1.83 m',
+        modernComparison: '6 feet — close to the height of a tall doorframe.',
         originNote: 'Arm-span measure for sounding coastal waters.',
         meaning:
             'From Old English "fæthm," meaning "outstretched arms," one fathom captures the distance from fingertip to fingertip across a sailor’s chest.',
@@ -438,6 +456,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Cable',
         category: 'Navigation',
         metricEquivalent: '≈ 185.2 m',
+        modernComparison: 'About 608 feet — roughly the length of two soccer fields.',
         originNote: 'One-tenth of a nautical mile.',
         meaning:
             'Named after the standard length of a sailing ship’s heavy hemp anchor cable—roughly 100 fathoms or 600 feet.',
@@ -455,6 +474,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Nautical Mile',
         category: 'Navigation',
         metricEquivalent: '1.852 km',
+        modernComparison: '1.15 land miles — slightly longer than a standard mile.',
         originNote: 'Tied directly to one minute of latitude on Earth.',
         meaning:
             'A length defined by the planet itself: one minute of arc (1/60th of a degree) along a meridian of latitude.',
@@ -485,6 +505,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Muhūrta',
         category: 'Time',
         metricEquivalent: '48 min',
+        modernComparison: '0.8 hours — about the length of one school class period.',
         originNote: 'One-thirtieth of a traditional 24-hour day.',
         meaning:
             'A classical Sanskrit time unit equal to 2 ghatis (48 modern minutes), dividing the full day-night cycle into 30 equal intervals.',
@@ -502,6 +523,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Ghati',
         category: 'Time',
         metricEquivalent: '24 min',
+        modernComparison: '0.4 hours — roughly the runtime of a short sitcom episode.',
         originNote: 'Time for a copper water bowl to fill and sink.',
         meaning:
             'One-sixtieth of a full day-night cycle (24 minutes), named after the small perforated pot used in traditional water clocks.',
@@ -519,6 +541,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Vigilia (Night Watch)',
         category: 'Time',
         metricEquivalent: '≈ 3 hr',
+        modernComparison: '180 minutes — about the length of a long feature film.',
         originNote: 'One-fourth of the night between sunset and sunrise.',
         meaning:
             'Latin for "watchfulness," the vigilia split the dark hours into four equal seasonal watches that stretched in winter and shrank in summer.',
@@ -536,6 +559,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
         name: 'Toki',
         category: 'Time',
         metricEquivalent: '≈ 2 hr',
+        modernComparison: '120 minutes — roughly one standard movie or soccer match.',
         originNote: 'Traditional Edo-period seasonal double-hour.',
         meaning:
             'One of twelve double-hours (six for day, six for night) in traditional Japanese timekeeping, named after the twelve zodiac animals.',

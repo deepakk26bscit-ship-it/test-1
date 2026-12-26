@@ -417,6 +417,15 @@ class _BrowseUnitTile extends StatelessWidget {
                       '${entry.system.region} • ${entry.unit.category}',
                       style: theme.textTheme.bodySmall,
                     ),
+                    const SizedBox(height: 3),
+                    Text(
+                      entry.unit.modernComparison,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
