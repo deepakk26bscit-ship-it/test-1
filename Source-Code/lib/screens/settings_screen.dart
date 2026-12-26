@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../state/app_settings_store.dart';
+import '../widgets/responsive_layout.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -29,8 +30,10 @@ class SettingsScreen extends StatelessWidget {
         scrolledUnderElevation: 0,
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        child: ResponsiveContentFrame(
+          maxWidth: 720,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             _SectionHeading(
               icon: Icons.palette_outlined,
@@ -246,6 +249,7 @@ class SettingsScreen extends StatelessWidget {
               label: const Text('Reset to Defaults'),
             ),
           ],
+          ),
         ),
       ),
     );

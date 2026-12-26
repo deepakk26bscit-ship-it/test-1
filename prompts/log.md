@@ -129,3 +129,9 @@ Create a simple onboarding flow thatintroduces the app's main features.
 ```text
 Add a settings screen for theme, text size, and accessibility options.
 ```
+
+## Prompt 22 — 2026-12-26T15:06:40+05:30
+
+```text
+Make the app responsive and easy to use on different screen sizes.
+```

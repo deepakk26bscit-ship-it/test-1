@@ -6,6 +6,7 @@ import '../state/learning_progress_store.dart';
 import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
+import '../widgets/responsive_layout.dart';
 import 'browse_screen.dart';
 import 'glossary_screen.dart';
 import 'measurement_detail_screen.dart';
@@ -279,18 +280,80 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = ResponsiveLayout.isWide(context);
+    final activeBody = ResponsiveContentFrame(
+      child: switch (_selectedTab) {
+        0 => _buildHomeBody(context),
+        1 => const BrowseScreen(),
+        2 => const GlossaryScreen(),
+        3 => SavedScreen(
+            onBrowseTap: () => setState(() => _selectedTab = 1),
+          ),
+        _ => _buildHomeBody(context),
+      },
+    );
+
+    if (isWide) {
+      return Scaffold(
+        body: SafeArea(
+          child: Row(
+            children: [
+              NavigationRail(
+                selectedIndex: _selectedTab,
+                onDestinationSelected: (index) {
+                  setState(() => _selectedTab = index);
+                },
+                labelType: NavigationRailLabelType.all,
+                backgroundColor: Theme.of(context).cardTheme.color,
+                leading: Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 16),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.straighten_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ),
+                destinations: const [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home_rounded),
+                    label: Text('Home'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.grid_view_outlined),
+                    selectedIcon: Icon(Icons.grid_view_rounded),
+                    label: Text('Browse'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.menu_book_outlined),
+                    selectedIcon: Icon(Icons.menu_book_rounded),
+                    label: Text('Glossary'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.bookmark_border_rounded),
+                    selectedIcon: Icon(Icons.bookmark_rounded),
+                    label: Text('Saved'),
+                  ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: activeBody),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
-      body: SafeArea(
-        child: switch (_selectedTab) {
-          0 => _buildHomeBody(context),
-          1 => const BrowseScreen(),
-          2 => const GlossaryScreen(),
-          3 => SavedScreen(
-              onBrowseTap: () => setState(() => _selectedTab = 1),
-            ),
-          _ => _buildHomeBody(context),
-        },
-      ),
+      body: SafeArea(child: activeBody),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedTab,
         onDestinationSelected: (index) {

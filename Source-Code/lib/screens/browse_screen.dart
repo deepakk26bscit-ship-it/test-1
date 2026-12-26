@@ -4,6 +4,7 @@ import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
 import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
+import '../widgets/responsive_layout.dart';
 import 'measurement_detail_screen.dart';
 
 class _BrowseCategory {
@@ -313,25 +314,35 @@ class _BrowseScreenState extends State<BrowseScreen> {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
           sliver: SliverToBoxAdapter(
-            child: GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: _coreCategories.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 1.45,
-              ),
-              itemBuilder: (context, index) {
-                final category = _coreCategories[index];
-                final isSelected = _selectedCategory == category.name;
-                final count = _countForCategory(category.name);
-                return _CategoryCard(
-                  category: category,
-                  count: count,
-                  isSelected: isSelected,
-                  onTap: () => _toggleCategory(category.name),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = ResponsiveLayout.browseGridColumns(
+                  constraints.maxWidth,
+                );
+                final ratio = ResponsiveLayout.browseGridAspectRatio(
+                  constraints.maxWidth,
+                );
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: _coreCategories.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: ratio,
+                  ),
+                  itemBuilder: (context, index) {
+                    final category = _coreCategories[index];
+                    final isSelected = _selectedCategory == category.name;
+                    final count = _countForCategory(category.name);
+                    return _CategoryCard(
+                      category: category,
+                      count: count,
+                      isSelected: isSelected,
+                      onTap: () => _toggleCategory(category.name),
+                    );
+                  },
                 );
               },
             ),

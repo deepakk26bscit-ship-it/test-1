@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/measurement_systems.dart';
 import '../data/quiz_questions.dart';
 import '../state/learning_progress_store.dart';
+import '../widgets/responsive_layout.dart';
 import 'measurement_detail_screen.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -94,7 +95,10 @@ class _QuizScreenState extends State<QuizScreen> {
         scrolledUnderElevation: 0,
       ),
       body: SafeArea(
-        child: _completed ? _buildSummary(context) : _buildQuestion(context),
+        child: ResponsiveContentFrame(
+          maxWidth: 720,
+          child: _completed ? _buildSummary(context) : _buildQuestion(context),
+        ),
       ),
     );
   }

@@ -5,6 +5,7 @@ import '../state/learning_progress_store.dart';
 import '../state/saved_measurements_store.dart';
 import '../widgets/heritage_pattern.dart';
 import '../widgets/measurement_illustration.dart';
+import '../widgets/responsive_layout.dart';
 
 class MeasurementDetailScreen extends StatefulWidget {
   const MeasurementDetailScreen({
@@ -77,8 +78,9 @@ class _MeasurementDetailScreenState extends State<MeasurementDetailScreen> {
         ],
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        child: ResponsiveContentFrame(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             _DetailHeroCard(system: system, unit: unit),
             const SizedBox(height: 18),
@@ -275,6 +277,7 @@ class _MeasurementDetailScreenState extends State<MeasurementDetailScreen> {
               ),
             ],
           ],
+          ),
         ),
       ),
     );

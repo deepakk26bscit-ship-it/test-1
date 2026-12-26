@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
+import '../widgets/responsive_layout.dart';
 
 class _OnboardingSlide {
   const _OnboardingSlide({
@@ -104,8 +105,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        child: ResponsiveContentFrame(
+          maxWidth: 560,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
           child: Column(
             children: [
               Row(
@@ -193,6 +196,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),

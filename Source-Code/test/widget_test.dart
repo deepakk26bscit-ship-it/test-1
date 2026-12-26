@@ -77,7 +77,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(NavigationRail),
         matching: find.text('Saved'),
       ),
     );
@@ -249,5 +249,23 @@ void main() {
     await tester.tap(find.text('High Contrast'));
     await tester.pumpAndSettle();
     expect(find.text('Reduce Motion'), findsOneWidget);
+  });
+
+  testWidgets('Switches between NavigationBar on phone and NavigationRail on tablet', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(NavigationRail), findsNothing);
+
+    tester.view.physicalSize = const Size(1024, 768);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }
