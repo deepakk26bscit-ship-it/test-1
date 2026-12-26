@@ -18,16 +18,14 @@ void main() {
     await tester.pump();
     expect(find.text('1 Royal Cubit'), findsOneWidget);
 
-    // Scroll to category chips and filter to Navigation systems.
-    await tester.scrollUntilVisible(
-      find.text('Traditional Systems'),
-      250,
-    );
-    await tester.drag(find.text('All'), const Offset(-300, 0));
+    // Open detail page from the spotlight card and verify editorial sections.
+    await tester.ensureVisible(find.text('Read history & cultural context'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Navigation'));
+    await tester.tap(find.text('Read history & cultural context'));
     await tester.pumpAndSettle();
-    expect(find.text('1 shown'), findsOneWidget);
-    expect(find.text('Traditional Maritime'), findsOneWidget);
+    expect(find.text('Meaning & Definition'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Cultural Context'), 200);
+    expect(find.text('Cultural Context'), findsOneWidget);
   });
 }

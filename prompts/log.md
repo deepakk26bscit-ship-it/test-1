@@ -15,3 +15,9 @@ https://github.com/deepakk26bscit-ship-it/test-1                                
 ```text
 Create a welcoming home screen for Measora, an app for discovering traditional measurement systems.This is the first prompt you have to push every prompt i give you to git hub repository i gave
 ```
+
+## Prompt 3 — 2026-12-26T12:11:41+05:30
+
+```text
+Create a detail page for each measurement with its history,meaning,and cultural context.
+```

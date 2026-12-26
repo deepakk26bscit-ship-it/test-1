@@ -6,12 +6,20 @@ class MeasurementUnit {
     required this.category,
     required this.metricEquivalent,
     required this.originNote,
+    required this.meaning,
+    required this.history,
+    required this.culturalContext,
+    required this.usageExamples,
   });
 
   final String name;
   final String category;
   final String metricEquivalent;
   final String originNote;
+  final String meaning;
+  final String history;
+  final String culturalContext;
+  final List<String> usageExamples;
 }
 
 class MeasurementSystem {
@@ -41,13 +49,17 @@ class MeasurementSystem {
 class UnitSpotlight {
   const UnitSpotlight({
     required this.unitName,
+    required this.systemId,
     required this.systemName,
+    required this.targetUnitName,
     required this.equivalent,
     required this.story,
   });
 
   final String unitName;
+  final String systemId;
   final String systemName;
+  final String targetUnitName;
   final String equivalent;
   final String story;
 }

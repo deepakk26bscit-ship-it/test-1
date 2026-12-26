@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
+import 'measurement_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -52,6 +53,27 @@ class _HomeScreenState extends State<HomeScreen> {
         curve: Curves.easeOutCubic,
       );
     }
+  }
+
+  void _openUnitDetail(MeasurementSystem system, MeasurementUnit unit) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MeasurementDetailScreen(
+          system: system,
+          unit: unit,
+        ),
+      ),
+    );
+  }
+
+  void _openSpotlightDetail(UnitSpotlight spotlight) {
+    final system = kMeasurementSystems.firstWhere(
+      (item) => item.id == spotlight.systemId,
+    );
+    final unit = system.units.firstWhere(
+      (item) => item.name == spotlight.targetUnitName,
+    );
+    _openUnitDetail(system, unit);
   }
 
   void _openSystemSheet(MeasurementSystem system) {
@@ -123,55 +145,79 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 10),
                 ...system.units.map(
-                  (unit) => Container(
-                    margin: const EdgeInsets.only(bottom: 10),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
+                  (unit) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Material(
                       color: theme.colorScheme.surfaceContainerHighest
                           .withValues(alpha: 0.45),
                       borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              unit.name,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          _openUnitDetail(system, unit);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    unit.name,
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: system.accentColor.withValues(
+                                            alpha: 0.14,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(999),
+                                        ),
+                                        child: Text(
+                                          unit.metricEquivalent,
+                                          style: theme.textTheme.labelMedium
+                                              ?.copyWith(
+                                            color: system.accentColor,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.chevron_right_rounded,
+                                        size: 18,
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: system.accentColor.withValues(
-                                  alpha: 0.14,
+                              const SizedBox(height: 6),
+                              Text(
+                                unit.originNote,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
-                                borderRadius: BorderRadius.circular(999),
                               ),
-                              child: Text(
-                                unit.metricEquivalent,
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: system.accentColor,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          unit.originNote,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -251,6 +297,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: _UnitSpotlightCard(
               spotlight: spotlight,
               onNextTap: _cycleSpotlight,
+              onTap: () => _openSpotlightDetail(spotlight),
             ),
           ),
         ),
@@ -565,83 +612,107 @@ class _UnitSpotlightCard extends StatelessWidget {
   const _UnitSpotlightCard({
     required this.spotlight,
     required this.onNextTap,
+    required this.onTap,
   });
 
   final UnitSpotlight spotlight;
   final VoidCallback onNextTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.auto_awesome_outlined,
-                  size: 18,
-                  color: theme.colorScheme.secondary,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'UNIT SPOTLIGHT',
-                  style: theme.textTheme.labelMedium?.copyWith(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.auto_awesome_outlined,
+                    size: 18,
                     color: theme.colorScheme.secondary,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.9,
                   ),
-                ),
-                const Spacer(),
-                TextButton.icon(
-                  onPressed: onNextTap,
-                  icon: const Icon(Icons.refresh_rounded, size: 16),
-                  label: const Text('Another'),
-                  style: TextButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Expanded(
-                  child: Text(
-                    spotlight.unitName,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
+                  const SizedBox(width: 6),
+                  Text(
+                    'UNIT SPOTLIGHT',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.secondary,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.9,
                     ),
                   ),
-                ),
-                Text(
-                  spotlight.equivalent,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: onNextTap,
+                    icon: const Icon(Icons.refresh_rounded, size: 16),
+                    label: const Text('Another'),
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              spotlight.systemName,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
+                ],
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              spotlight.story,
-              style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
-            ),
-          ],
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                    child: Text(
+                      spotlight.unitName,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    spotlight.equivalent,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                spotlight.systemName,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                spotlight.story,
+                style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Text(
+                    'Read history & cultural context',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 16,
+                    color: theme.colorScheme.primary,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
