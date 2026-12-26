@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/measurement_system.dart';
 import '../widgets/heritage_pattern.dart';
+import '../widgets/measurement_illustration.dart';
 
 class MeasurementDetailScreen extends StatelessWidget {
   const MeasurementDetailScreen({
@@ -31,6 +32,11 @@ class MeasurementDetailScreen extends StatelessWidget {
           children: [
             _DetailHeroCard(system: system, unit: unit),
             const SizedBox(height: 18),
+            MeasurementIllustrationCard(
+              unit: unit,
+              accentColor: system.accentColor,
+            ),
+            const SizedBox(height: 14),
             _ModernComparisonCard(
               accentColor: system.accentColor,
               unit: unit,

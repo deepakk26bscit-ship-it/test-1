@@ -57,3 +57,9 @@ Show a simple modern-unit comparison for each traditional measurement.
 ```text
 Add practical examples showing how a traditional measurement was used in daily life.
 ```
+
+## Prompt 10 — 2026-12-26T12:46:01+05:30
+
+```text
+Include clear illustrations to help explain each measurement.
+```

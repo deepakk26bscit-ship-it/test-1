@@ -34,7 +34,18 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
+    expect(find.text('Visual Guide'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Modern Comparison'),
+      200,
+      scrollable: detailScrollable,
+    );
     expect(find.text('Modern Comparison'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Meaning & Definition'),
+      200,
+      scrollable: detailScrollable,
+    );
     expect(find.text('Meaning & Definition'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('History'),
