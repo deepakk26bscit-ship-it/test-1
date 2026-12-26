@@ -21,3 +21,9 @@ Create a welcoming home screen for Measora, an app for discovering traditional m
 ```text
 Create a detail page for each measurement with its history,meaning,and cultural context.
 ```
+
+## Prompt 4 — 2026-12-26T12:05:14+05:30
+
+```text
+Design a clean,culturally inspired visual style using warm colors and readable typography
+```

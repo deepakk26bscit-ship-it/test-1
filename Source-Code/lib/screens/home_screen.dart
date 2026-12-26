@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
+import '../theme/measora_theme.dart';
+import '../widgets/heritage_pattern.dart';
 import 'measurement_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -496,88 +498,94 @@ class _HeroWelcomeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(22),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(26),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFFB4532A),
-            Color(0xFF8C3A18),
+            MeasoraTheme.terracotta,
+            MeasoraTheme.deepClay,
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFB4532A).withValues(alpha: 0.24),
+            color: MeasoraTheme.terracotta.withValues(alpha: 0.24),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: const Text(
-              'WELCOME TO MEASORA',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.0,
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'Discover how the world once measured time, land, and craft.',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
-              height: 1.2,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Explore traditional systems from South Asia, East Asia, the Mediterranean, and the open seas — all ready offline.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.9),
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 18),
-          Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
+      child: HeritagePatternOverlay(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FilledButton.icon(
-                onPressed: onExploreTap,
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: const Color(0xFF8C3A18),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 12,
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Text(
+                  'WELCOME TO MEASORA',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.0,
                   ),
                 ),
-                icon: const Icon(Icons.explore_rounded, size: 18),
-                label: const Text(
-                  'Explore Systems',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'Discover how the world once measured time, land, and craft.',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                  height: 1.24,
                 ),
               ),
-              const _HeroStatPill(label: '6 Regions'),
-              const _HeroStatPill(label: '20 Units'),
+              const SizedBox(height: 10),
+              Text(
+                'Explore traditional systems from South Asia, East Asia, the Mediterranean, and the open seas — all ready offline.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white.withValues(alpha: 0.92),
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 18),
+              Wrap(
+                spacing: 12,
+                runSpacing: 10,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    onPressed: onExploreTap,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: MeasoraTheme.deepClay,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 12,
+                      ),
+                    ),
+                    icon: const Icon(Icons.explore_rounded, size: 18),
+                    label: const Text(
+                      'Explore Systems',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const _HeroStatPill(label: '6 Regions'),
+                  const _HeroStatPill(label: '20 Units'),
+                ],
+              ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
