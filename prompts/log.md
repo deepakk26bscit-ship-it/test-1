@@ -159,3 +159,15 @@ Review the app for usability,accesibility, and consistent navigation, then fix a
 ```text
 now create the app and give a apk file.push all the prompts from 17-25 to the github repository i gave including this prompt push every single one 
 ```
+
+## Prompt 27 — 2026-12-26T20:42:27+05:30
+
+```text
+store this apk in the given folder
+```
+
+## Prompt 28 — 2026-12-26T20:59:43+05:30
+
+```text
+retry and tell where u stored the apk
+```
