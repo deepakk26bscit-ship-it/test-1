@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/measurement_repository.dart';
 import '../state/app_settings_store.dart';
 import '../widgets/responsive_layout.dart';
 
@@ -216,6 +217,14 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 22),
+            _SectionHeading(
+              icon: Icons.storage_outlined,
+              label: 'Data Source',
+              color: theme.colorScheme.secondary,
+            ),
+            const SizedBox(height: 10),
+            _SampleDataStatusCard(),
+            const SizedBox(height: 22),
             if (onShowTour != null) ...[
               Card(
                 clipBehavior: Clip.antiAlias,
@@ -250,6 +259,73 @@ class SettingsScreen extends StatelessWidget {
             ),
           ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SampleDataStatusCard extends StatelessWidget {
+  const _SampleDataStatusCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    const repo = SampleMeasurementRepository.instance;
+    final systems = repo.getSystems();
+    final totalUnits = systems.fold<int>(
+      0,
+      (sum, system) => sum + system.units.length,
+    );
+    final glossaryCount = repo.getGlossaryTerms().length;
+    final quizCount = repo.getQuizQuestions().length;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  repo.sourceLabel,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.secondary.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    repo.isSampleData ? 'Demo Mode' : 'Live',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.secondary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Loaded via MeasurementRepository so you can explore every screen offline now and connect a live backend later.',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              '${systems.length} systems • $totalUnits units • $glossaryCount glossary terms • $quizCount quiz questions',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -880,6 +880,7 @@ class _HeroWelcomeCard extends StatelessWidget {
                   ),
                   const _HeroStatPill(label: '7 Regions'),
                   const _HeroStatPill(label: '24 Units'),
+                  const _HeroStatPill(label: 'Sample Data'),
                 ],
               ),
             ],

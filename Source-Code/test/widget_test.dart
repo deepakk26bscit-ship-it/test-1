@@ -249,6 +249,10 @@ void main() {
     await tester.tap(find.text('High Contrast'));
     await tester.pumpAndSettle();
     expect(find.text('Reduce Motion'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('DATA SOURCE'), 200);
+    expect(find.text('Offline Sample Dataset'), findsOneWidget);
+    expect(find.text('Demo Mode'), findsOneWidget);
   });
 
   testWidgets('Switches between NavigationBar on phone and NavigationRail on tablet', (
