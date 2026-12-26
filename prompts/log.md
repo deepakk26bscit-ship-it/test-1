@@ -9,3 +9,9 @@ Every prompt sent in this session is recorded here in order and pushed to GitHub
 ```text
 https://github.com/deepakk26bscit-ship-it/test-1                                                                         This is my github repository you have to push every prompt i give you one by on you have to push every single prompt yto this github repository
 ```
+
+## Prompt 2 — 2026-12-26T12:03:13+05:30
+
+```text
+Create a welcoming home screen for Measora, an app for discovering traditional measurement systems.This is the first prompt you have to push every prompt i give you to git hub repository i gave
+```
