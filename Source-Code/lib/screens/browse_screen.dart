@@ -63,8 +63,17 @@ class BrowseScreen extends StatefulWidget {
 class _BrowseScreenState extends State<BrowseScreen> {
   String _selectedCategory = 'All';
   String _selectedRegion = 'All Regions';
+  String _selectedPeriod = 'All Periods';
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
+
+  int get _activeFilterCount {
+    var count = 0;
+    if (_selectedCategory != 'All') count++;
+    if (_selectedRegion != 'All Regions') count++;
+    if (_selectedPeriod != 'All Periods') count++;
+    return count;
+  }
 
   List<_UnitEntry> get _allEntries {
     final entries = <_UnitEntry>[];
@@ -83,13 +92,126 @@ class _BrowseScreenState extends State<BrowseScreen> {
           entry.unit.category == _selectedCategory;
       final matchesRegion = _selectedRegion == 'All Regions' ||
           entry.system.region == _selectedRegion;
+      final matchesPeriod = _selectedPeriod == 'All Periods' ||
+          entry.system.period == _selectedPeriod;
       final matchesQuery = query.isEmpty ||
           entry.unit.name.toLowerCase().contains(query) ||
           entry.system.name.toLowerCase().contains(query) ||
           entry.system.region.toLowerCase().contains(query) ||
+          entry.system.period.toLowerCase().contains(query) ||
           entry.unit.category.toLowerCase().contains(query);
-      return matchesCategory && matchesRegion && matchesQuery;
+      return matchesCategory && matchesRegion && matchesPeriod && matchesQuery;
     }).toList();
+  }
+
+  void _openFilterSheet() {
+    final theme = Theme.of(context);
+    var tempCategory = _selectedCategory;
+    var tempRegion = _selectedRegion;
+    var tempPeriod = _selectedPeriod;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text('Filters', style: theme.textTheme.titleLarge),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () {
+                          setModalState(() {
+                            tempCategory = 'All';
+                            tempRegion = 'All Regions';
+                            tempPeriod = 'All Periods';
+                          });
+                        },
+                        child: const Text('Reset'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text('Measurement Type', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: kMeasurementCategories
+                        .map(
+                          (cat) => ChoiceChip(
+                            label: Text(cat),
+                            selected: tempCategory == cat,
+                            onSelected: (_) =>
+                                setModalState(() => tempCategory = cat),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('Region', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: kMeasurementRegions
+                        .map(
+                          (reg) => ChoiceChip(
+                            label: Text(reg),
+                            selected: tempRegion == reg,
+                            onSelected: (_) =>
+                                setModalState(() => tempRegion = reg),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('Historical Period', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: kHistoricalPeriods
+                        .map(
+                          (period) => ChoiceChip(
+                            label: Text(period),
+                            selected: tempPeriod == period,
+                            onSelected: (_) =>
+                                setModalState(() => tempPeriod = period),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () {
+                        setState(() {
+                          _selectedCategory = tempCategory;
+                          _selectedRegion = tempRegion;
+                          _selectedPeriod = tempPeriod;
+                        });
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text('Apply Filters'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   int _countForCategory(String category) {
@@ -121,9 +243,23 @@ class _BrowseScreenState extends State<BrowseScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Browse',
-                  style: theme.textTheme.headlineMedium,
+                Row(
+                  children: [
+                    Text(
+                      'Browse',
+                      style: theme.textTheme.headlineMedium,
+                    ),
+                    const Spacer(),
+                    OutlinedButton.icon(
+                      onPressed: _openFilterSheet,
+                      icon: const Icon(Icons.tune_rounded, size: 18),
+                      label: Text(
+                        _activeFilterCount == 0
+                            ? 'Filters'
+                            : 'Filters ($_activeFilterCount)',
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -247,11 +383,13 @@ class _BrowseScreenState extends State<BrowseScreen> {
                 ),
                 const Spacer(),
                 if (_selectedCategory != 'All' ||
-                    _selectedRegion != 'All Regions')
+                    _selectedRegion != 'All Regions' ||
+                    _selectedPeriod != 'All Periods')
                   TextButton(
                     onPressed: () => setState(() {
                       _selectedCategory = 'All';
                       _selectedRegion = 'All Regions';
+                      _selectedPeriod = 'All Periods';
                     }),
                     child: const Text('Show All'),
                   )

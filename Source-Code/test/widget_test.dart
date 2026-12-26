@@ -107,5 +107,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 shown'), findsOneWidget);
     expect(find.text('Ancient Indian (Hasta & Yojana)'), findsOneWidget);
+
+    // Reset region tag and test historical period filter.
+    await tester.tap(find.text('South Asia').first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Classical'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Classical'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 shown'), findsOneWidget);
+    expect(find.text('Roman Mensura'), findsOneWidget);
   });
 }

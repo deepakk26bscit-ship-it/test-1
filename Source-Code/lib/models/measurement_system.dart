@@ -30,6 +30,7 @@ class MeasurementSystem {
     required this.name,
     required this.region,
     required this.era,
+    required this.period,
     required this.summary,
     required this.categories,
     required this.accentColor,
@@ -41,6 +42,7 @@ class MeasurementSystem {
   final String name;
   final String region;
   final String era;
+  final String period;
   final String summary;
   final List<String> categories;
   final Color accentColor;

@@ -25,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedTab = 0;
   String _selectedCategory = 'All';
   String _selectedRegion = 'All Regions';
+  String _selectedPeriod = 'All Periods';
   String _systemSearchQuery = '';
   int _spotlightIndex = 0;
   final ScrollController _scrollController = ScrollController();
@@ -37,16 +38,19 @@ class _HomeScreenState extends State<HomeScreen> {
           system.categories.contains(_selectedCategory);
       final matchesRegion = _selectedRegion == 'All Regions' ||
           system.region == _selectedRegion;
+      final matchesPeriod = _selectedPeriod == 'All Periods' ||
+          system.period == _selectedPeriod;
       final matchesQuery = query.isEmpty ||
           system.name.toLowerCase().contains(query) ||
           system.region.toLowerCase().contains(query) ||
+          system.period.toLowerCase().contains(query) ||
           system.categories.any(
             (category) => category.toLowerCase().contains(query),
           ) ||
           system.units.any(
             (unit) => unit.name.toLowerCase().contains(query),
           );
-      return matchesCategory && matchesRegion && matchesQuery;
+      return matchesCategory && matchesRegion && matchesPeriod && matchesQuery;
     }).toList();
   }
 
@@ -490,7 +494,46 @@ class _HomeScreenState extends State<HomeScreen> {
                   checkmarkColor: theme.colorScheme.secondary,
                   showCheckmark: false,
                   onSelected: (_) {
-                    setState(() => _selectedRegion = region);
+                    setState(() {
+                      _selectedRegion =
+                          _selectedRegion == region ? 'All Regions' : region;
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 8)),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 42,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              scrollDirection: Axis.horizontal,
+              itemCount: kHistoricalPeriods.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final period = kHistoricalPeriods[index];
+                final isSelected = period == _selectedPeriod;
+                return FilterChip(
+                  avatar: Icon(
+                    Icons.history_edu_outlined,
+                    size: 15,
+                    color: isSelected
+                        ? theme.colorScheme.tertiary
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                  label: Text(period),
+                  selected: isSelected,
+                  selectedColor:
+                      theme.colorScheme.tertiary.withValues(alpha: 0.16),
+                  showCheckmark: false,
+                  onSelected: (_) {
+                    setState(() {
+                      _selectedPeriod =
+                          _selectedPeriod == period ? 'All Periods' : period;
+                    });
                   },
                 );
               },
@@ -530,6 +573,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _systemSearchQuery = '';
                             _selectedCategory = 'All';
                             _selectedRegion = 'All Regions';
+                            _selectedPeriod = 'All Periods';
                           });
                         },
                         child: const Text('Reset filters'),

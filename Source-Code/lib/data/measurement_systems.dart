@@ -23,6 +23,14 @@ const List<String> kMeasurementRegions = [
   'Global Heritage',
 ];
 
+const List<String> kHistoricalPeriods = [
+  'All Periods',
+  'Ancient',
+  'Classical',
+  'Medieval',
+  'Modern Craft',
+];
+
 const List<UnitSpotlight> kUnitSpotlights = [
   UnitSpotlight(
     unitName: '1 Hasta',
@@ -68,6 +76,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Ancient Indian (Hasta & Yojana)',
     region: 'South Asia',
     era: 'c. 1500 BCE – Present',
+    period: 'Ancient',
     summary:
         'Human-proportioned units rooted in architecture, astronomy, weaving, and regional grain markets.',
     categories: ['Length', 'Weight', 'Volume'],
@@ -153,6 +162,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Japanese Shaku-Kanhō',
     region: 'East Asia',
     era: 'c. 700 CE – Modern Craft',
+    period: 'Medieval',
     summary:
         'An elegant decimal system of length, volume, and area that shaped tatami rooms and timber joinery.',
     categories: ['Length', 'Area', 'Volume'],
@@ -238,6 +248,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Ancient Egyptian Cubit',
     region: 'North Africa',
     era: 'c. 2700 BCE – 300 BCE',
+    period: 'Ancient',
     summary:
         'Precision surveying and architectural measures carved directly onto master stone and wood cubit rods.',
     categories: ['Length', 'Area', 'Volume'],
@@ -305,6 +316,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Roman Mensura',
     region: 'Mediterranean',
     era: 'c. 500 BCE – 500 CE',
+    period: 'Classical',
     summary:
         'Standardized civic and engineering units that kept roads, aqueducts, and markets aligned across an empire.',
     categories: ['Length', 'Weight', 'Volume'],
@@ -372,6 +384,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'British Customary & Imperial',
     region: 'Europe & Atlantic',
     era: 'c. 1200 CE – Present',
+    period: 'Medieval',
     summary:
         'A rich tapestry of medieval trade measures formalized into unified yards, stones, and gallons.',
     categories: ['Length', 'Weight', 'Volume', 'Area'],
@@ -439,6 +452,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Traditional Maritime',
     region: 'Global Seas',
     era: 'c. 1400 CE – Present',
+    period: 'Modern Craft',
     summary:
         'Charting, sounding, and speed units tailored for navigating open oceans by lead line and log.',
     categories: ['Navigation', 'Length'],
@@ -506,6 +520,7 @@ const List<MeasurementSystem> kMeasurementSystems = [
     name: 'Traditional Timekeeping',
     region: 'Global Heritage',
     era: 'c. 1500 BCE – Present',
+    period: 'Ancient',
     summary:
         'Solar, water-clock, and seasonal divisions of the day that guided rituals, agriculture, and night watches.',
     categories: ['Time'],

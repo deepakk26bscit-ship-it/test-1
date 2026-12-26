@@ -69,3 +69,9 @@ Include clear illustrations to help explain each measurement.
 ```text
 Add region tags so learners can explore measurements from different communities.
 ```
+
+## Prompt 12 — 2026-12-26T12:57:24+05:30
+
+```text
+Create filters for region,measurement type, and historical period.
+```
