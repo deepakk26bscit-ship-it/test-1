@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:measora/main.dart';
 
@@ -48,5 +49,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Time Units'), findsOneWidget);
     expect(find.text('Muhūrta'), findsOneWidget);
+
+    // Return to Home and test searching systems by region.
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    final searchField = find.byType(TextField);
+    await tester.scrollUntilVisible(
+      searchField,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(searchField, 'East Asia');
+    await tester.pumpAndSettle();
+    expect(find.text('1 shown'), findsOneWidget);
+    expect(find.text('Japanese Shaku-Kanhō'), findsOneWidget);
   });
 }

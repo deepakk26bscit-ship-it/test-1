@@ -24,21 +24,33 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedTab = 0;
   String _selectedCategory = 'All';
+  String _systemSearchQuery = '';
   int _spotlightIndex = 0;
   final ScrollController _scrollController = ScrollController();
+  final TextEditingController _systemSearchController = TextEditingController();
 
   List<MeasurementSystem> get _filteredSystems {
-    if (_selectedCategory == 'All') {
-      return kMeasurementSystems;
-    }
-    return kMeasurementSystems
-        .where((system) => system.categories.contains(_selectedCategory))
-        .toList();
+    final query = _systemSearchQuery.trim().toLowerCase();
+    return kMeasurementSystems.where((system) {
+      final matchesCategory = _selectedCategory == 'All' ||
+          system.categories.contains(_selectedCategory);
+      final matchesQuery = query.isEmpty ||
+          system.name.toLowerCase().contains(query) ||
+          system.region.toLowerCase().contains(query) ||
+          system.categories.any(
+            (category) => category.toLowerCase().contains(query),
+          ) ||
+          system.units.any(
+            (unit) => unit.name.toLowerCase().contains(query),
+          );
+      return matchesCategory && matchesQuery;
+    }).toList();
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
+    _systemSearchController.dispose();
     super.dispose();
   }
 
@@ -334,6 +346,49 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          sliver: SliverToBoxAdapter(
+            child: TextField(
+              controller: _systemSearchController,
+              onChanged: (value) {
+                setState(() => _systemSearchQuery = value);
+              },
+              decoration: InputDecoration(
+                hintText: 'Search systems by name, region, or category...',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _systemSearchQuery.isNotEmpty
+                    ? IconButton(
+                        tooltip: 'Clear search',
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () {
+                          _systemSearchController.clear();
+                          setState(() => _systemSearchQuery = '');
+                        },
+                      )
+                    : null,
+                filled: true,
+                fillColor: theme.cardTheme.color,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(
+                    color: theme.colorScheme.outlineVariant,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide(
+                    color: theme.colorScheme.outlineVariant,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
         SliverToBoxAdapter(
           child: SizedBox(
             height: 44,
@@ -356,20 +411,63 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
-          sliver: SliverList.separated(
-            itemCount: systems.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final system = systems[index];
-              return _SystemCard(
-                system: system,
-                onTap: () => _openSystemSheet(system),
-              );
-            },
+        if (systems.isEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+            sliver: SliverToBoxAdapter(
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.search_off_rounded,
+                        size: 36,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'No measurement systems match',
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Try searching by region, system name, or category.',
+                        style: theme.textTheme.bodySmall,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: () {
+                          _systemSearchController.clear();
+                          setState(() {
+                            _systemSearchQuery = '';
+                            _selectedCategory = 'All';
+                          });
+                        },
+                        child: const Text('Reset filters'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+            sliver: SliverList.separated(
+              itemCount: systems.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                final system = systems[index];
+                return _SystemCard(
+                  system: system,
+                  onTap: () => _openSystemSheet(system),
+                );
+              },
+            ),
           ),
-        ),
       ],
     );
   }

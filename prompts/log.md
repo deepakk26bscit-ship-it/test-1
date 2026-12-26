@@ -39,3 +39,9 @@ Add a short introdution explaining how traditional measurements connect to local
 ```text
 Create a browers screen with categories for length,weight,volume and time
 ```
+
+## Prompt 7 — 2026-12-26T12:09:47+05:30
+
+```text
+Add search so learners can find measurement systems by name,region, or category.
+```
