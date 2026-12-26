@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
+import '../state/learning_progress_store.dart';
 import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
@@ -410,6 +411,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: _LearningProgressCard(),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
           sliver: SliverToBoxAdapter(
             child: _ReviewQuizCard(
               onStartTap: () {
@@ -1040,6 +1047,153 @@ class _DailyLifeCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LearningProgressCard extends StatelessWidget {
+  const _LearningProgressCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final progress = LearningProgressScope.of(context);
+    final saved = SavedMeasurementsScope.of(context);
+    final totalUnits = kMeasurementSystems.fold<int>(
+      0,
+      (sum, system) => sum + system.units.length,
+    );
+    final ratio = totalUnits == 0
+        ? 0.0
+        : (progress.exploredCount / totalUnits).clamp(0.0, 1.0);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.insights_rounded,
+                  size: 18,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'YOUR PROGRESS',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.9,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '${progress.exploredCount} / $totalUnits explored',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: ratio,
+                minHeight: 7,
+                backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: _ProgressStatTile(
+                    icon: Icons.explore_outlined,
+                    label: 'Topics Explored',
+                    value: '${progress.exploredCount}',
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _ProgressStatTile(
+                    icon: Icons.quiz_outlined,
+                    label: 'Quizzes Done',
+                    value: progress.quizzesCompleted == 0
+                        ? '0'
+                        : '${progress.quizzesCompleted} (${progress.bestQuizPercent}%)',
+                    color: theme.colorScheme.secondary,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _ProgressStatTile(
+                    icon: Icons.bookmark_outline_rounded,
+                    label: 'Saved',
+                    value: '${saved.count}',
+                    color: theme.colorScheme.tertiary,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProgressStatTile extends StatelessWidget {
+  const _ProgressStatTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.09),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

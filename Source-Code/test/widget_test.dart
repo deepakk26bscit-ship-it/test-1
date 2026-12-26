@@ -75,7 +75,12 @@ void main() {
     // Return home and open the Saved tab to verify the saved item is listed.
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Saved'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Saved'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Saved Collection'), findsOneWidget);
     expect(find.text('1 measurement saved'), findsOneWidget);
@@ -168,5 +173,36 @@ void main() {
     expect(find.text('Read about Hasta'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Next Question'), 200);
     expect(find.text('Next Question'), findsOneWidget);
+  });
+
+  testWidgets('Progress tracker counts explored topics on home screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MeasoraApp());
+
+    await tester.scrollUntilVisible(
+      find.text('YOUR PROGRESS'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('0 / 24 explored'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Read history & cultural context'),
+      -250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Read history & cultural context'));
+    await tester.pumpAndSettle();
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('YOUR PROGRESS'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('1 / 24 explored'), findsOneWidget);
   });
 }

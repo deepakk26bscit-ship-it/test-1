@@ -111,3 +111,9 @@ Add a short quiz that helps learners review what they have discovered.
 ```text
 Show quiz feedback with a brief explanation after each answer.
 ```
+
+## Prompt 19 — 2026-12-26T15:03:29+05:30
+
+```text
+Add progress tracking for explored topics and completed quizzes.
+```

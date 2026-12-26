@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../data/quiz_questions.dart';
+import '../state/learning_progress_store.dart';
 import 'measurement_detail_screen.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -41,6 +42,10 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _nextQuestion() {
     if (_currentIndex + 1 >= _questions.length) {
+      LearningProgressScope.of(context).recordQuizResult(
+        score: _score,
+        total: _questions.length,
+      );
       setState(() => _completed = true);
     } else {
       setState(() {

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../models/measurement_system.dart';
+import '../state/learning_progress_store.dart';
 import '../state/saved_measurements_store.dart';
 import '../widgets/heritage_pattern.dart';
 import '../widgets/measurement_illustration.dart';
 
-class MeasurementDetailScreen extends StatelessWidget {
+class MeasurementDetailScreen extends StatefulWidget {
   const MeasurementDetailScreen({
     super.key,
     required this.system,
@@ -14,6 +15,25 @@ class MeasurementDetailScreen extends StatelessWidget {
 
   final MeasurementSystem system;
   final MeasurementUnit unit;
+
+  @override
+  State<MeasurementDetailScreen> createState() =>
+      _MeasurementDetailScreenState();
+}
+
+class _MeasurementDetailScreenState extends State<MeasurementDetailScreen> {
+  MeasurementSystem get system => widget.system;
+  MeasurementUnit get unit => widget.unit;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        LearningProgressScope.of(context).markExplored(system, unit);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
