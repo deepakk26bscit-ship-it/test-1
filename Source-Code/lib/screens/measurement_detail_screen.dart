@@ -65,40 +65,63 @@ class MeasurementDetailScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(
-                          Icons.handyman_outlined,
-                          size: 20,
-                          color: system.accentColor,
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: system.accentColor.withValues(alpha: 0.13),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            Icons.handyman_outlined,
+                            size: 19,
+                            color: system.accentColor,
+                          ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 10),
                         Text(
-                          'Real-World Uses',
+                          'Used in Daily Life',
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
                     ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Practical ways people applied the ${unit.name} in everyday work, trade, and home life:',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                     const SizedBox(height: 12),
-                    ...unit.usageExamples.map(
-                      (example) => Padding(
+                    ...unit.usageExamples.asMap().entries.map(
+                      (entry) => Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              margin: const EdgeInsets.only(top: 7),
-                              width: 7,
-                              height: 7,
+                              width: 24,
+                              height: 24,
+                              alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: system.accentColor,
-                                shape: BoxShape.circle,
+                                color:
+                                    system.accentColor.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '${entry.key + 1}',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: system.accentColor,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                example,
+                                entry.value,
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   height: 1.45,
                                 ),

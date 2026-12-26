@@ -51,3 +51,9 @@ Add search so learners can find measurement systems by name,region, or category.
 ```text
 Show a simple modern-unit comparison for each traditional measurement.
 ```
+
+## Prompt 9 — 2026-12-26T12:37:42+05:30
+
+```text
+Add practical examples showing how a traditional measurement was used in daily life.
+```

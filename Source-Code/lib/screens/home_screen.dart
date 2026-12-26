@@ -325,6 +325,55 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Icon(
+                  Icons.wb_sunny_outlined,
+                  size: 18,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'DAILY LIFE EXAMPLES',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.9,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: 126,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              scrollDirection: Axis.horizontal,
+              itemCount: _dailyLifeSnapshots.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final snapshot = _dailyLifeSnapshots[index];
+                return _DailyLifeCard(
+                  snapshot: snapshot,
+                  onTap: () {
+                    final system = kMeasurementSystems.firstWhere(
+                      (item) => item.id == snapshot.systemId,
+                    );
+                    final unit = system.units.firstWhere(
+                      (item) => item.name == snapshot.unitName,
+                    );
+                    _openUnitDetail(system, unit);
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+        SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 10),
           sliver: SliverToBoxAdapter(
             child: Row(
@@ -800,6 +849,136 @@ class _IntroPillarTag extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DailyLifeSnapshot {
+  const _DailyLifeSnapshot({
+    required this.setting,
+    required this.unitName,
+    required this.systemId,
+    required this.example,
+    required this.icon,
+    required this.color,
+  });
+
+  final String setting;
+  final String unitName;
+  final String systemId;
+  final String example;
+  final IconData icon;
+  final Color color;
+}
+
+const List<_DailyLifeSnapshot> _dailyLifeSnapshots = [
+  _DailyLifeSnapshot(
+    setting: 'Village Bazaar',
+    unitName: 'Hasta',
+    systemId: 'indian',
+    example: 'Weavers measure handloom fabric and garlands by forearm.',
+    icon: Icons.storefront_outlined,
+    color: MeasoraTheme.terracotta,
+  ),
+  _DailyLifeSnapshot(
+    setting: 'Home Kitchen',
+    unitName: 'Gō',
+    systemId: 'japanese',
+    example: 'One wooden cup scoops the exact rice portion for a meal.',
+    icon: Icons.rice_bowl_outlined,
+    color: MeasoraTheme.peacockTeal,
+  ),
+  _DailyLifeSnapshot(
+    setting: 'Stone Quarry',
+    unitName: 'Royal Cubit',
+    systemId: 'egyptian',
+    example: 'Masons align blocks using carved granite master rods.',
+    icon: Icons.architecture_outlined,
+    color: MeasoraTheme.antiqueBrass,
+  ),
+  _DailyLifeSnapshot(
+    setting: 'Open Harbor',
+    unitName: 'Fathom',
+    systemId: 'maritime',
+    example: 'Sailors count arm-spans of rope to sound water depth.',
+    icon: Icons.sailing_outlined,
+    color: Color(0xFF235B6E),
+  ),
+];
+
+class _DailyLifeCard extends StatelessWidget {
+  const _DailyLifeCard({
+    required this.snapshot,
+    required this.onTap,
+  });
+
+  final _DailyLifeSnapshot snapshot;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      width: 224,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: snapshot.color.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Icon(
+                        snapshot.icon,
+                        size: 16,
+                        color: snapshot.color,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        snapshot.setting,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: snapshot.color,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      snapshot.unitName,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  snapshot.example,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                    height: 1.4,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

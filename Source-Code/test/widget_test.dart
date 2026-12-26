@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:measora/main.dart';
+import 'package:measora/screens/measurement_detail_screen.dart';
 
 void main() {
   testWidgets('Measora home screen renders welcome content and filters', (
@@ -27,12 +28,32 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Read history & cultural context'));
     await tester.pumpAndSettle();
+    final detailScrollable = find
+        .descendant(
+          of: find.byType(MeasurementDetailScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first;
     expect(find.text('Modern Comparison'), findsOneWidget);
     expect(find.text('Meaning & Definition'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('History'), 200);
+    await tester.scrollUntilVisible(
+      find.text('History'),
+      200,
+      scrollable: detailScrollable,
+    );
     expect(find.text('History'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Cultural Context'), 200);
+    await tester.scrollUntilVisible(
+      find.text('Cultural Context'),
+      200,
+      scrollable: detailScrollable,
+    );
     expect(find.text('Cultural Context'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Used in Daily Life'),
+      200,
+      scrollable: detailScrollable,
+    );
+    expect(find.text('Used in Daily Life'), findsOneWidget);
 
     // Return home and open the Browse tab.
     await tester.pageBack();
