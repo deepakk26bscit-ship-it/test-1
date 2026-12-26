@@ -6,6 +6,7 @@ import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
 import 'browse_screen.dart';
+import 'glossary_screen.dart';
 import 'measurement_detail_screen.dart';
 import 'saved_screen.dart';
 
@@ -278,10 +279,11 @@ class _HomeScreenState extends State<HomeScreen> {
         child: switch (_selectedTab) {
           0 => _buildHomeBody(context),
           1 => const BrowseScreen(),
+          2 => const GlossaryScreen(),
           3 => SavedScreen(
               onBrowseTap: () => setState(() => _selectedTab = 1),
             ),
-          _ => _buildPlaceholderTab(context),
+          _ => _buildHomeBody(context),
         },
       ),
       bottomNavigationBar: NavigationBar(
@@ -301,9 +303,9 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Browse',
           ),
           NavigationDestination(
-            icon: Icon(Icons.swap_horiz_rounded),
-            selectedIcon: Icon(Icons.swap_horiz_rounded),
-            label: 'Convert',
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book_rounded),
+            label: 'Glossary',
           ),
           NavigationDestination(
             icon: Icon(Icons.bookmark_border_rounded),
@@ -625,69 +627,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
       ],
-    );
-  }
-
-  Widget _buildPlaceholderTab(BuildContext context) {
-    final theme = Theme.of(context);
-    final titles = ['Home', 'Systems', 'Convert', 'Saved'];
-    final descriptions = [
-      '',
-      'Browse the complete catalog of regional measurement lineages.',
-      'Convert seamlessly between traditional units and modern metric.',
-      'Keep your favorite historic units and quick references offline.',
-    ];
-    final icons = [
-      Icons.home_outlined,
-      Icons.auto_stories_outlined,
-      Icons.swap_horiz_rounded,
-      Icons.bookmark_border_rounded,
-    ];
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 68,
-              height: 68,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Icon(
-                icons[_selectedTab],
-                size: 32,
-                color: theme.colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              '${titles[_selectedTab]} — Coming Soon',
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              descriptions[_selectedTab],
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            FilledButton.tonalIcon(
-              onPressed: () => setState(() => _selectedTab = 0),
-              icon: const Icon(Icons.arrow_back_rounded),
-              label: const Text('Back to Home'),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

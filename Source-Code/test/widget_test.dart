@@ -86,7 +86,14 @@ void main() {
     await tester.tap(find.text('A–Z'));
     await tester.pumpAndSettle();
 
-    // Open the Browse tab directly from Saved.
+    // Open the Glossary tab and verify plain-language terms render.
+    await tester.tap(find.text('Glossary'));
+    await tester.pumpAndSettle();
+    expect(find.text('Glossary'), findsWidgets);
+    expect(find.text('Abrus precatorius'), findsOneWidget);
+    expect(find.text('Arthashastra'), findsOneWidget);
+
+    // Open the Browse tab directly from Glossary.
     await tester.tap(find.text('Browse'));
     await tester.pumpAndSettle();
     expect(find.text('Length'), findsOneWidget);

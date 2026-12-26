@@ -93,3 +93,9 @@ Add a saved-items screen with option to sort and remove discoveries.
 ```text
 Create a daily featured measurement card on the home screen.
 ```
+
+## Prompt 16 — 2026-12-26T13:13:34+05:30
+
+```text
+Add a beginner-friendly glossary for unfamiliar cultural and measurement terms.
+```
