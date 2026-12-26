@@ -183,3 +183,9 @@ u made the apk
 ```text
 store the apk in this destinition C:\Users\Admin\Downloads\TS Recommended Apps
 ```
+
+## Prompt 31 — 2026-12-26T21:15:22+05:30
+
+```text
+copy the apk to the \apk folder
+```
