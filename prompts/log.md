@@ -153,3 +153,9 @@ Use sample measurement data to demonstrate the app before connecting a data sour
 ```text
 Review the app for usability,accesibility, and consistent navigation, then fix any issues.
 ```
+
+## Prompt 26 — 2026-12-26T15:46:48+05:30
+
+```text
+now create the app and give a apk file.push all the prompts from 17-25 to the github repository i gave including this prompt push every single one 
+```
