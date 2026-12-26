@@ -227,4 +227,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('WELCOME TO MEASORA'), findsOneWidget);
   });
+
+  testWidgets('Settings screen updates theme, text size, and accessibility', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
+
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('APPEARANCE'), findsOneWidget);
+    expect(find.text('TEXT SIZE'), findsOneWidget);
+    expect(find.text('ACCESSIBILITY'), findsOneWidget);
+
+    await tester.tap(find.text('Large'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Large (115%)'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('High Contrast'), 200);
+    await tester.tap(find.text('High Contrast'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reduce Motion'), findsOneWidget);
+  });
 }

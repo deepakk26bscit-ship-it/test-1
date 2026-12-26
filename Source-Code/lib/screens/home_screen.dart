@@ -11,6 +11,7 @@ import 'glossary_screen.dart';
 import 'measurement_detail_screen.dart';
 import 'quiz_screen.dart';
 import 'saved_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -720,6 +721,18 @@ class _HeaderBar extends StatelessWidget {
           icon: Icon(
             isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
           ),
+        ),
+        const SizedBox(width: 4),
+        IconButton(
+          tooltip: 'Settings',
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => SettingsScreen(onShowTour: onShowTour),
+              ),
+            );
+          },
+          icon: const Icon(Icons.settings_outlined),
         ),
       ],
     );

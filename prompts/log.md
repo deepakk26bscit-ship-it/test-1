@@ -123,3 +123,9 @@ Add progress tracking for explored topics and completed quizzes.
 ```text
 Create a simple onboarding flow thatintroduces the app's main features.
 ```
+
+## Prompt 21 — 2026-12-26T15:05:58+05:30
+
+```text
+Add a settings screen for theme, text size, and accessibility options.
+```
