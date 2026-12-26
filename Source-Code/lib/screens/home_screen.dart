@@ -5,6 +5,7 @@ import '../models/measurement_system.dart';
 import '../state/learning_progress_store.dart';
 import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
+import '../widgets/empty_state_card.dart';
 import '../widgets/heritage_pattern.dart';
 import '../widgets/responsive_layout.dart';
 import 'browse_screen.dart';
@@ -288,6 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
         2 => const GlossaryScreen(),
         3 => SavedScreen(
             onBrowseTap: () => setState(() => _selectedTab = 1),
+            onHomeTap: () => setState(() => _selectedTab = 0),
           ),
         _ => _buildHomeBody(context),
       },
@@ -660,43 +662,27 @@ class _HomeScreenState extends State<HomeScreen> {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
             sliver: SliverToBoxAdapter(
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.search_off_rounded,
-                        size: 36,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'No measurement systems match',
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Try searching by region, system name, or category.',
-                        style: theme.textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 12),
-                      TextButton(
-                        onPressed: () {
-                          _systemSearchController.clear();
-                          setState(() {
-                            _systemSearchQuery = '';
-                            _selectedCategory = 'All';
-                            _selectedRegion = 'All Regions';
-                            _selectedPeriod = 'All Periods';
-                          });
-                        },
-                        child: const Text('Reset filters'),
-                      ),
-                    ],
-                  ),
-                ),
+              child: EmptyStateCard(
+                icon: Icons.search_off_rounded,
+                title: 'No measurement systems match',
+                message:
+                    'We couldn’t find any systems matching your current search and filters.',
+                tips: const [
+                  'Try "South Asia"',
+                  'Try "Length"',
+                  'Try "Ancient"',
+                ],
+                primaryLabel: 'Reset filters',
+                primaryIcon: Icons.restart_alt_rounded,
+                onPrimaryTap: () {
+                  _systemSearchController.clear();
+                  setState(() {
+                    _systemSearchQuery = '';
+                    _selectedCategory = 'All';
+                    _selectedRegion = 'All Regions';
+                    _selectedPeriod = 'All Periods';
+                  });
+                },
               ),
             ),
           )

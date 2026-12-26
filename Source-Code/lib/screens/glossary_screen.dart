@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/glossary_terms.dart';
+import '../widgets/empty_state_card.dart';
 
 class GlossaryScreen extends StatefulWidget {
   const GlossaryScreen({super.key});
@@ -135,29 +136,21 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 40),
             sliver: SliverToBoxAdapter(
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.menu_book_outlined,
-                        size: 36,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'No glossary terms match',
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Try a different word or switch origin filter to All.',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
+              child: EmptyStateCard(
+                icon: Icons.menu_book_outlined,
+                title: 'No glossary terms match',
+                message:
+                    'Check the spelling, try another cultural word, or show terms from every origin.',
+                tips: const ['Try "Tatami"', 'Try "Masu"', 'Try "Ma’at"'],
+                primaryLabel: 'Reset search',
+                primaryIcon: Icons.restart_alt_rounded,
+                onPrimaryTap: () {
+                  _searchController.clear();
+                  setState(() {
+                    _searchQuery = '';
+                    _selectedOrigin = 'All';
+                  });
+                },
               ),
             ),
           )

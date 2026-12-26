@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
 import '../state/saved_measurements_store.dart';
+import '../widgets/empty_state_card.dart';
 import 'measurement_detail_screen.dart';
 
 enum _SavedSort {
@@ -31,9 +32,11 @@ class SavedScreen extends StatefulWidget {
   const SavedScreen({
     super.key,
     required this.onBrowseTap,
+    this.onHomeTap,
   });
 
   final VoidCallback onBrowseTap;
+  final VoidCallback? onHomeTap;
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
@@ -187,45 +190,23 @@ class _SavedScreenState extends State<SavedScreen> {
             hasScrollBody: false,
             child: Center(
               child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color:
-                            theme.colorScheme.primary.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(22),
-                      ),
-                      child: Icon(
-                        Icons.bookmark_border_rounded,
-                        size: 34,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    Text(
-                      'Your collection is empty',
-                      style: theme.textTheme.titleLarge,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Tap the bookmark icon on any measurement detail page or in Browse to keep it here.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 20),
-                    FilledButton.icon(
-                      onPressed: widget.onBrowseTap,
-                      icon: const Icon(Icons.grid_view_rounded, size: 18),
-                      label: const Text('Browse Measurements'),
-                    ),
+                padding: const EdgeInsets.all(20),
+                child: EmptyStateCard(
+                  icon: Icons.bookmark_border_rounded,
+                  title: 'Your collection is empty',
+                  message:
+                      'Tap the bookmark icon on any measurement detail page or in Browse to keep favorite discoveries right here.',
+                  tips: const [
+                    'Bookmark units in Browse',
+                    'Save from Today’s Feature',
+                    'Sort saved items anytime',
                   ],
+                  primaryLabel: 'Browse Measurements',
+                  primaryIcon: Icons.grid_view_rounded,
+                  onPrimaryTap: widget.onBrowseTap,
+                  secondaryLabel:
+                      widget.onHomeTap != null ? 'Go to Home' : null,
+                  onSecondaryTap: widget.onHomeTap,
                 ),
               ),
             ),

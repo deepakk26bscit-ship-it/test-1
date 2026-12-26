@@ -4,6 +4,7 @@ import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
 import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
+import '../widgets/empty_state_card.dart';
 import '../widgets/responsive_layout.dart';
 import 'measurement_detail_screen.dart';
 
@@ -416,31 +417,25 @@ class _BrowseScreenState extends State<BrowseScreen> {
         ),
         if (results.isEmpty)
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 40),
             sliver: SliverToBoxAdapter(
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.search_off_rounded,
-                        size: 36,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'No matching measurements found',
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Try another category or clear your search term.',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
+              child: EmptyStateCard(
+                icon: Icons.search_off_rounded,
+                title: 'No matching measurements found',
+                message:
+                    'Try a broader keyword, or clear your category, region, and period filters.',
+                tips: const ['Try "Hasta"', 'Try "Gō"', 'Try "Time"'],
+                primaryLabel: 'Clear filters',
+                primaryIcon: Icons.restart_alt_rounded,
+                onPrimaryTap: () {
+                  _searchController.clear();
+                  setState(() {
+                    _searchQuery = '';
+                    _selectedCategory = 'All';
+                    _selectedRegion = 'All Regions';
+                    _selectedPeriod = 'All Periods';
+                  });
+                },
               ),
             ),
           )

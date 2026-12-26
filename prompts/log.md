@@ -135,3 +135,9 @@ Add a settings screen for theme, text size, and accessibility options.
 ```text
 Make the app responsive and easy to use on different screen sizes.
 ```
+
+## Prompt 23 — 2026-12-26T15:07:30+05:30
+
+```text
+Add empty states that guide users when they have no saved items or search results.
+```

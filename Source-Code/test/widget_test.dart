@@ -268,4 +268,36 @@ void main() {
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
+
+  testWidgets('Empty states guide users with helpful actions', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MeasoraApp(showOnboardingInitially: false));
+
+    // Saved empty state.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationRail),
+        matching: find.text('Saved'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Your collection is empty'), findsOneWidget);
+    expect(find.text('Browse Measurements'), findsOneWidget);
+    expect(find.text('Go to Home'), findsOneWidget);
+
+    // Return home and trigger search empty state.
+    await tester.tap(find.text('Go to Home'));
+    await tester.pumpAndSettle();
+    final searchField = find.byType(TextField);
+    await tester.scrollUntilVisible(
+      searchField,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.enterText(searchField, 'zzznonexistent');
+    await tester.pumpAndSettle();
+    expect(find.text('No measurement systems match'), findsOneWidget);
+    expect(find.text('Reset filters'), findsOneWidget);
+  });
 }
