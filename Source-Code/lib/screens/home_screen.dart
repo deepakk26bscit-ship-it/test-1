@@ -8,6 +8,7 @@ import '../widgets/heritage_pattern.dart';
 import 'browse_screen.dart';
 import 'glossary_screen.dart';
 import 'measurement_detail_screen.dart';
+import 'quiz_screen.dart';
 import 'saved_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -402,6 +403,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                     _openUnitDetail(system, unit);
                   },
+                );
+              },
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: _ReviewQuizCard(
+              onStartTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const QuizScreen(),
+                  ),
                 );
               },
             ),
@@ -1024,6 +1039,70 @@ class _DailyLifeCard extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewQuizCard extends StatelessWidget {
+  const _ReviewQuizCard({required this.onStartTap});
+
+  final VoidCallback onStartTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.secondary.withValues(alpha: 0.08),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(
+          color: theme.colorScheme.secondary.withValues(alpha: 0.28),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondary.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                Icons.quiz_outlined,
+                color: theme.colorScheme.secondary,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Quick Review Quiz',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Test what you’ve learned with 5 short questions.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            FilledButton.tonal(
+              onPressed: onStartTap,
+              child: const Text('Start'),
+            ),
+          ],
         ),
       ),
     );

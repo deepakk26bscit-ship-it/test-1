@@ -99,3 +99,9 @@ Create a daily featured measurement card on the home screen.
 ```text
 Add a beginner-friendly glossary for unfamiliar cultural and measurement terms.
 ```
+
+## Prompt 17 — 2026-12-26T15:01:52+05:30
+
+```text
+Add a short quiz that helps learners review what they have discovered.
+```

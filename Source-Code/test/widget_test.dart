@@ -138,9 +138,34 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Classical'));
     await tester.pumpAndSettle();
+    expect(find.text('Classical'), findsOneWidget);
     await tester.tap(find.text('Classical'));
     await tester.pumpAndSettle();
     expect(find.text('1 shown'), findsOneWidget);
     expect(find.text('Roman Mensura'), findsOneWidget);
+  });
+
+  testWidgets('Review quiz displays question, feedback, and next button', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MeasoraApp());
+
+    final startQuiz = find.text('Start');
+    await tester.scrollUntilVisible(
+      startQuiz,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(startQuiz);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Discovery Quiz'), findsOneWidget);
+    expect(find.text('Question 1 of 5'), findsOneWidget);
+
+    await tester.tap(find.text('From the elbow to the middle fingertip'));
+    await tester.pumpAndSettle();
+    expect(find.text('Well done!'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Next Question'), 200);
+    expect(find.text('Next Question'), findsOneWidget);
   });
 }
