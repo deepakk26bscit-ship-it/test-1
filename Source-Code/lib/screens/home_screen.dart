@@ -345,6 +345,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     label: Text('Saved'),
                   ),
                 ],
+                trailing: Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: IconButton(
+                        tooltip: 'Open Settings',
+                        icon: const Icon(Icons.settings_outlined),
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  SettingsScreen(onShowTour: widget.onShowTour),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
               ),
               const VerticalDivider(width: 1),
               Expanded(child: activeBody),

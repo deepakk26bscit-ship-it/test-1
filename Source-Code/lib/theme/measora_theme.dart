@@ -93,20 +93,23 @@ class MeasoraTheme {
     );
   }
 
-  static ThemeData light() {
+  static ThemeData light({bool highContrast = false}) {
+    final ink = highContrast ? const Color(0xFF0E0906) : _lightInk;
+    final mutedInk = highContrast ? const Color(0xFF3E332B) : _lightMutedInk;
+    final outline = highContrast ? const Color(0xFF7B6B5C) : _lightOutline;
     final scheme = ColorScheme.fromSeed(
       seedColor: terracotta,
       brightness: Brightness.light,
-      primary: terracotta,
+      primary: highContrast ? deepClay : terracotta,
       onPrimary: Colors.white,
-      secondary: peacockTeal,
+      secondary: highContrast ? const Color(0xFF0F4C48) : peacockTeal,
       onSecondary: Colors.white,
       tertiary: antiqueBrass,
       surface: _lightSurface,
-      onSurface: _lightInk,
-      onSurfaceVariant: _lightMutedInk,
+      onSurface: ink,
+      onSurfaceVariant: mutedInk,
       surfaceContainerHighest: _lightContainerHigh,
-      outlineVariant: _lightOutline,
+      outlineVariant: outline,
     );
 
     final base = ThemeData.light(useMaterial3: true);
@@ -115,12 +118,12 @@ class MeasoraTheme {
       scaffoldBackgroundColor: _lightSurface,
       textTheme: _buildTextTheme(
         base.textTheme,
-        ink: _lightInk,
-        mutedInk: _lightMutedInk,
+        ink: ink,
+        mutedInk: mutedInk,
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: _lightSurface,
-        foregroundColor: _lightInk,
+        foregroundColor: ink,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
@@ -131,7 +134,10 @@ class MeasoraTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: _lightOutline),
+          side: BorderSide(
+            color: outline,
+            width: highContrast ? 1.6 : 1.0,
+          ),
         ),
       ),
       chipTheme: ChipThemeData(
@@ -171,7 +177,10 @@ class MeasoraTheme {
     );
   }
 
-  static ThemeData dark() {
+  static ThemeData dark({bool highContrast = false}) {
+    final ink = highContrast ? Colors.white : _darkInk;
+    final mutedInk = highContrast ? const Color(0xFFE6D9CA) : _darkMutedInk;
+    final outline = highContrast ? const Color(0xFF9E8D7C) : _darkOutline;
     final scheme = ColorScheme.fromSeed(
       seedColor: terracotta,
       brightness: Brightness.dark,
@@ -180,25 +189,27 @@ class MeasoraTheme {
       secondary: const Color(0xFF59B5AE),
       onSecondary: const Color(0xFF0A2120),
       tertiary: const Color(0xFFDFAD4E),
-      surface: _darkSurface,
-      onSurface: _darkInk,
-      onSurfaceVariant: _darkMutedInk,
+      surface: highContrast ? const Color(0xFF0C0A09) : _darkSurface,
+      onSurface: ink,
+      onSurfaceVariant: mutedInk,
       surfaceContainerHighest: _darkContainerHigh,
-      outlineVariant: _darkOutline,
+      outlineVariant: outline,
     );
 
     final base = ThemeData.dark(useMaterial3: true);
     return base.copyWith(
       colorScheme: scheme,
-      scaffoldBackgroundColor: _darkSurface,
+      scaffoldBackgroundColor:
+          highContrast ? const Color(0xFF0C0A09) : _darkSurface,
       textTheme: _buildTextTheme(
         base.textTheme,
-        ink: _darkInk,
-        mutedInk: _darkMutedInk,
+        ink: ink,
+        mutedInk: mutedInk,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: _darkSurface,
-        foregroundColor: _darkInk,
+      appBarTheme: AppBarTheme(
+        backgroundColor:
+            highContrast ? const Color(0xFF0C0A09) : _darkSurface,
+        foregroundColor: ink,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
@@ -209,7 +220,10 @@ class MeasoraTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: _darkOutline),
+          side: BorderSide(
+            color: outline,
+            width: highContrast ? 1.6 : 1.0,
+          ),
         ),
       ),
       chipTheme: ChipThemeData(

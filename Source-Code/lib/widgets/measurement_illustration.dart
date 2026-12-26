@@ -91,22 +91,26 @@ class MeasurementIllustrationCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
-            Container(
-              width: double.infinity,
-              height: 156,
-              decoration: BoxDecoration(
-                color: canvasBg,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: accentColor.withValues(alpha: 0.2),
+            Semantics(
+              label: '${unit.category} diagram for ${unit.name}. $_caption',
+              image: true,
+              child: Container(
+                width: double.infinity,
+                height: 156,
+                decoration: BoxDecoration(
+                  color: canvasBg,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: accentColor.withValues(alpha: 0.2),
+                  ),
                 ),
-              ),
-              child: CustomPaint(
-                painter: _MeasurementDiagramPainter(
-                  category: unit.category,
-                  accentColor: accentColor,
-                  inkColor: theme.colorScheme.onSurface,
-                  mutedColor: theme.colorScheme.onSurfaceVariant,
+                child: CustomPaint(
+                  painter: _MeasurementDiagramPainter(
+                    category: unit.category,
+                    accentColor: accentColor,
+                    inkColor: theme.colorScheme.onSurface,
+                    mutedColor: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),

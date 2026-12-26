@@ -66,8 +66,12 @@ class _MeasoraAppState extends State<MeasoraApp> {
               return MaterialApp(
                 title: 'Measora',
                 debugShowCheckedModeBanner: false,
-                theme: MeasoraTheme.light(),
-                darkTheme: MeasoraTheme.dark(),
+                theme: MeasoraTheme.light(
+                  highContrast: _settingsStore.highContrast,
+                ),
+                darkTheme: MeasoraTheme.dark(
+                  highContrast: _settingsStore.highContrast,
+                ),
                 themeMode: _settingsStore.themeMode,
                 builder: (context, child) {
                   final media = MediaQuery.of(context);

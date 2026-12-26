@@ -141,3 +141,15 @@ Make the app responsive and easy to use on different screen sizes.
 ```text
 Add empty states that guide users when they have no saved items or search results.
 ```
+
+## Prompt 24 — 2026-12-26T15:40:25+05:30
+
+```text
+Use sample measurement data to demonstrate the app before connecting a data source.
+```
+
+## Prompt 25 — 2026-12-26T15:42:08+05:30
+
+```text
+Review the app for usability,accesibility, and consistent navigation, then fix any issues.
+```
