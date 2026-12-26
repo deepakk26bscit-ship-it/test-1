@@ -87,3 +87,9 @@ Let users save measurements to a personal collection.
 ```text
 Add a saved-items screen with option to sort and remove discoveries.
 ```
+
+## Prompt 15 — 2026-12-26T13:08:51+05:30
+
+```text
+Create a daily featured measurement card on the home screen.
+```

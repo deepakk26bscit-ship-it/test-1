@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
+import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
 import 'browse_screen.dart';
@@ -28,9 +29,27 @@ class _HomeScreenState extends State<HomeScreen> {
   String _selectedRegion = 'All Regions';
   String _selectedPeriod = 'All Periods';
   String _systemSearchQuery = '';
-  int _spotlightIndex = 0;
+  int _spotlightOffset = 0;
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _systemSearchController = TextEditingController();
+
+  int get _spotlightIndex =>
+      (_dailySpotlightIndex() + _spotlightOffset) % kUnitSpotlights.length;
+
+  int _dailySpotlightIndex() {
+    final now = DateTime.now();
+    final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
+    return dayOfYear % kUnitSpotlights.length;
+  }
+
+  String _formattedToday() {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    final now = DateTime.now();
+    return '${months[now.month - 1]} ${now.day}';
+  }
 
   List<MeasurementSystem> get _filteredSystems {
     final query = _systemSearchQuery.trim().toLowerCase();
@@ -64,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _cycleSpotlight() {
     setState(() {
-      _spotlightIndex = (_spotlightIndex + 1) % kUnitSpotlights.length;
+      _spotlightOffset = (_spotlightOffset + 1) % kUnitSpotlights.length;
     });
   }
 
@@ -330,6 +349,8 @@ class _HomeScreenState extends State<HomeScreen> {
           sliver: SliverToBoxAdapter(
             child: _UnitSpotlightCard(
               spotlight: spotlight,
+              dateLabel: _formattedToday(),
+              isDailyPick: _spotlightOffset == 0,
               onNextTap: _cycleSpotlight,
               onTap: () => _openSpotlightDetail(spotlight),
             ),
@@ -1098,19 +1119,39 @@ class _HeroStatPill extends StatelessWidget {
 class _UnitSpotlightCard extends StatelessWidget {
   const _UnitSpotlightCard({
     required this.spotlight,
+    required this.dateLabel,
+    required this.isDailyPick,
     required this.onNextTap,
     required this.onTap,
   });
 
   final UnitSpotlight spotlight;
+  final String dateLabel;
+  final bool isDailyPick;
   final VoidCallback onNextTap;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final system = kMeasurementSystems.firstWhere(
+      (item) => item.id == spotlight.systemId,
+    );
+    final unit = system.units.firstWhere(
+      (item) => item.name == spotlight.targetUnitName,
+    );
+    final savedStore = SavedMeasurementsScope.of(context);
+    final isSaved = savedStore.isSaved(system, unit);
+
     return Card(
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(
+          color: theme.colorScheme.secondary.withValues(alpha: 0.4),
+          width: 1.4,
+        ),
+      ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -1120,21 +1161,55 @@ class _UnitSpotlightCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(
-                    Icons.auto_awesome_outlined,
-                    size: 18,
-                    color: theme.colorScheme.secondary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    'UNIT SPOTLIGHT',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.secondary,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.9,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color:
+                          theme.colorScheme.secondary.withValues(alpha: 0.13),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.auto_awesome_outlined,
+                          size: 14,
+                          color: theme.colorScheme.secondary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          isDailyPick
+                              ? "TODAY'S FEATURE • $dateLabel"
+                              : 'FEATURED MEASUREMENT',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.secondary,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.6,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const Spacer(),
+                  IconButton(
+                    tooltip: isSaved
+                        ? 'Remove from collection'
+                        : 'Save to collection',
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      isSaved
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      size: 20,
+                      color: isSaved
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.onSurfaceVariant,
+                    ),
+                    onPressed: () => savedStore.toggle(system, unit),
+                  ),
                   TextButton.icon(
                     onPressed: onNextTap,
                     icon: const Icon(Icons.refresh_rounded, size: 16),
@@ -1145,7 +1220,7 @@ class _UnitSpotlightCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
@@ -1169,7 +1244,7 @@ class _UnitSpotlightCard extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                spotlight.systemName,
+                '${system.region} • ${spotlight.systemName}',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600,

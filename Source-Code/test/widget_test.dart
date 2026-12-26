@@ -13,15 +13,17 @@ void main() {
     expect(find.text('WELCOME TO MEASORA'), findsOneWidget);
     expect(find.text('WHY IT MATTERS'), findsOneWidget);
     expect(find.text('Explore Systems'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('UNIT SPOTLIGHT'), 250);
+    await tester.scrollUntilVisible(
+      find.textContaining("TODAY'S FEATURE"),
+      250,
+    );
     await tester.pumpAndSettle();
-    expect(find.text('UNIT SPOTLIGHT'), findsOneWidget);
-    expect(find.text('1 Hasta'), findsOneWidget);
+    expect(find.textContaining("TODAY'S FEATURE"), findsOneWidget);
 
-    // Cycle spotlight unit.
+    // Cycle featured measurement.
     await tester.tap(find.text('Another'));
     await tester.pump();
-    expect(find.text('1 Royal Cubit'), findsOneWidget);
+    expect(find.text('FEATURED MEASUREMENT'), findsOneWidget);
 
     // Open detail page from the spotlight card and verify editorial sections.
     await tester.ensureVisible(find.text('Read history & cultural context'));
@@ -70,14 +72,13 @@ void main() {
     await tester.tap(find.byTooltip('Save to collection'));
     await tester.pumpAndSettle();
 
-    // Return home and open the Saved tab to verify the item is listed.
+    // Return home and open the Saved tab to verify the saved item is listed.
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text('Saved Collection'), findsOneWidget);
     expect(find.text('1 measurement saved'), findsOneWidget);
-    expect(find.text('Royal Cubit'), findsOneWidget);
     expect(find.text('Recent'), findsOneWidget);
     expect(find.text('A–Z'), findsOneWidget);
     expect(find.text('Category'), findsOneWidget);
