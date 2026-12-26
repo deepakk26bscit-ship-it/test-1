@@ -177,3 +177,9 @@ retry and tell where u stored the apk
 ```text
 u made the apk
 ```
+
+## Prompt 30 — 2026-12-26T21:05:35+05:30
+
+```text
+store the apk in this destinition C:\Users\Admin\Downloads\TS Recommended Apps
+```
