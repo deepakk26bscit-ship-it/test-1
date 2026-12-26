@@ -27,3 +27,9 @@ Create a detail page for each measurement with its history,meaning,and cultural 
 ```text
 Design a clean,culturally inspired visual style using warm colors and readable typography
 ```
+
+## Prompt 5 — 2026-12-26T12:06:40+05:30
+
+```text
+Add a short introdution explaining how traditional measurements connect to local culture
+```

@@ -293,8 +293,14 @@ class _HomeScreenState extends State<HomeScreen> {
             child: _HeroWelcomeCard(onExploreTap: _scrollToSystems),
           ),
         ),
+        const SliverPadding(
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+          sliver: SliverToBoxAdapter(
+            child: _CultureIntroCard(),
+          ),
+        ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
           sliver: SliverToBoxAdapter(
             child: _UnitSpotlightCard(
               spotlight: spotlight,
@@ -586,6 +592,113 @@ class _HeroWelcomeCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CultureIntroCard extends StatelessWidget {
+  const _CultureIntroCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.public_outlined,
+                  size: 18,
+                  color: theme.colorScheme.tertiary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'WHY IT MATTERS',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.tertiary,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.9,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Every measure carries a story of place.',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Long before global standards, communities measured the world with what they knew best—the span of an arm, the weight of a seed, or the land plowed in a day. Exploring these units reveals how local craft, farming, architecture, and daily language grew together.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.52,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: const [
+                _IntroPillarTag(
+                  icon: Icons.pan_tool_alt_outlined,
+                  label: 'Body & Craft',
+                ),
+                _IntroPillarTag(
+                  icon: Icons.agriculture_outlined,
+                  label: 'Land & Harvest',
+                ),
+                _IntroPillarTag(
+                  icon: Icons.forum_outlined,
+                  label: 'Language & Trade',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _IntroPillarTag extends StatelessWidget {
+  const _IntroPillarTag({
+    required this.icon,
+    required this.label,
+  });
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: theme.colorScheme.primary),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }

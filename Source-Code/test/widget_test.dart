@@ -9,7 +9,10 @@ void main() {
 
     expect(find.text('Measora'), findsOneWidget);
     expect(find.text('WELCOME TO MEASORA'), findsOneWidget);
+    expect(find.text('WHY IT MATTERS'), findsOneWidget);
     expect(find.text('Explore Systems'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('UNIT SPOTLIGHT'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('UNIT SPOTLIGHT'), findsOneWidget);
     expect(find.text('1 Hasta'), findsOneWidget);
 
