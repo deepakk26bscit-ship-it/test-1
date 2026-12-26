@@ -105,3 +105,9 @@ Add a beginner-friendly glossary for unfamiliar cultural and measurement terms.
 ```text
 Add a short quiz that helps learners review what they have discovered.
 ```
+
+## Prompt 18 — 2026-12-26T15:02:48+05:30
+
+```text
+Show quiz feedback with a brief explanation after each answer.
+```

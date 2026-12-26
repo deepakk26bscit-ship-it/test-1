@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../data/measurement_systems.dart';
 import '../data/quiz_questions.dart';
+import 'measurement_detail_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -58,6 +60,24 @@ class _QuizScreenState extends State<QuizScreen> {
       _completed = false;
       _chosenAnswers.clear();
     });
+  }
+
+  void _openRelatedUnit(QuizQuestion question) {
+    for (final system in kMeasurementSystems) {
+      for (final unit in system.units) {
+        if (unit.name == question.unitName) {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => MeasurementDetailScreen(
+                system: system,
+                unit: unit,
+              ),
+            ),
+          );
+          return;
+        }
+      }
+    }
   }
 
   @override
@@ -218,77 +238,110 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           );
         }),
-        if (answered) ...[
-          const SizedBox(height: 6),
-          Card(
-            color: (isCorrect
-                    ? theme.colorScheme.secondary
-                    : theme.colorScheme.tertiary)
-                .withValues(alpha: 0.12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(
-                color: (isCorrect
-                        ? theme.colorScheme.secondary
-                        : theme.colorScheme.tertiary)
-                    .withValues(alpha: 0.4),
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        isCorrect
-                            ? Icons.celebration_outlined
-                            : Icons.lightbulb_outline_rounded,
-                        size: 18,
-                        color: isCorrect
-                            ? theme.colorScheme.secondary
-                            : theme.colorScheme.tertiary,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        isCorrect ? 'Well done!' : 'Good to know',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: isCorrect
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          child: answered
+              ? Column(
+                  key: ValueKey('feedback-$_currentIndex'),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 6),
+                    Card(
+                      color: (isCorrect
                               ? theme.colorScheme.secondary
-                              : theme.colorScheme.tertiary,
-                          fontWeight: FontWeight.w800,
+                              : theme.colorScheme.tertiary)
+                          .withValues(alpha: 0.12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: BorderSide(
+                          color: (isCorrect
+                                  ? theme.colorScheme.secondary
+                                  : theme.colorScheme.tertiary)
+                              .withValues(alpha: 0.4),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    question.explanation,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.48),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: _nextQuestion,
-              icon: Icon(
-                _currentIndex + 1 >= _questions.length
-                    ? Icons.flag_outlined
-                    : Icons.arrow_forward_rounded,
-              ),
-              label: Text(
-                _currentIndex + 1 >= _questions.length
-                    ? 'See Results'
-                    : 'Next Question',
-              ),
-            ),
-          ),
-        ],
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  isCorrect
+                                      ? Icons.celebration_outlined
+                                      : Icons.lightbulb_outline_rounded,
+                                  size: 18,
+                                  color: isCorrect
+                                      ? theme.colorScheme.secondary
+                                      : theme.colorScheme.tertiary,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  isCorrect
+                                      ? 'Correct — well done!'
+                                      : 'Not quite — good to know',
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    color: isCorrect
+                                        ? theme.colorScheme.secondary
+                                        : theme.colorScheme.tertiary,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (!isCorrect) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                'Correct answer: ${question.options[question.correctIndex]}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurface,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 6),
+                            Text(
+                              question.explanation,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                height: 1.48,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            TextButton.icon(
+                              onPressed: () => _openRelatedUnit(question),
+                              icon: const Icon(
+                                Icons.menu_book_outlined,
+                                size: 16,
+                              ),
+                              label: Text('Read about ${question.unitName}'),
+                              style: TextButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _nextQuestion,
+                      icon: Icon(
+                        _currentIndex + 1 >= _questions.length
+                            ? Icons.flag_outlined
+                            : Icons.arrow_forward_rounded,
+                      ),
+                      label: Text(
+                        _currentIndex + 1 >= _questions.length
+                            ? 'See Results'
+                            : 'Next Question',
+                      ),
+                    ),
+                  ],
+                )
+              : const SizedBox.shrink(),
+        ),
       ],
     );
   }

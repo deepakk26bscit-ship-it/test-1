@@ -164,7 +164,8 @@ void main() {
 
     await tester.tap(find.text('From the elbow to the middle fingertip'));
     await tester.pumpAndSettle();
-    expect(find.text('Well done!'), findsOneWidget);
+    expect(find.text('Correct — well done!'), findsOneWidget);
+    expect(find.text('Read about Hasta'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Next Question'), 200);
     expect(find.text('Next Question'), findsOneWidget);
   });
