@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/measurement_system.dart';
+import '../state/saved_measurements_store.dart';
 import '../widgets/heritage_pattern.dart';
 import '../widgets/measurement_illustration.dart';
 
@@ -17,6 +18,8 @@ class MeasurementDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final savedStore = SavedMeasurementsScope.of(context);
+    final isSaved = savedStore.isSaved(system, unit);
     final siblingUnits =
         system.units.where((item) => item.name != unit.name).toList();
 
@@ -25,6 +28,33 @@ class MeasurementDetailScreen extends StatelessWidget {
         title: Text(unit.name),
         backgroundColor: Colors.transparent,
         scrolledUnderElevation: 0,
+        actions: [
+          IconButton(
+            tooltip: isSaved
+                ? 'Remove from collection'
+                : 'Save to collection',
+            icon: Icon(
+              isSaved
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_border_rounded,
+              color: isSaved ? theme.colorScheme.primary : null,
+            ),
+            onPressed: () {
+              final added = savedStore.toggle(system, unit);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    added
+                        ? 'Saved ${unit.name} to your collection.'
+                        : 'Removed ${unit.name} from your collection.',
+                  ),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
+          ),
+          const SizedBox(width: 6),
+        ],
       ),
       body: SafeArea(
         child: ListView(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/measurement_systems.dart';
 import '../models/measurement_system.dart';
+import '../state/saved_measurements_store.dart';
 import '../theme/measora_theme.dart';
 import 'measurement_detail_screen.dart';
 
@@ -625,11 +626,26 @@ class _BrowseUnitTile extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 4),
-              Icon(
-                Icons.chevron_right_rounded,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant,
+              IconButton(
+                tooltip: SavedMeasurementsScope.of(context)
+                        .isSaved(entry.system, entry.unit)
+                    ? 'Remove from collection'
+                    : 'Save to collection',
+                icon: Icon(
+                  SavedMeasurementsScope.of(context)
+                          .isSaved(entry.system, entry.unit)
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  size: 20,
+                  color: SavedMeasurementsScope.of(context)
+                          .isSaved(entry.system, entry.unit)
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurfaceVariant,
+                ),
+                onPressed: () {
+                  SavedMeasurementsScope.of(context)
+                      .toggle(entry.system, entry.unit);
+                },
               ),
             ],
           ),

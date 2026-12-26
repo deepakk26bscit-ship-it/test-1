@@ -6,6 +6,7 @@ import '../theme/measora_theme.dart';
 import '../widgets/heritage_pattern.dart';
 import 'browse_screen.dart';
 import 'measurement_detail_screen.dart';
+import 'saved_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -258,6 +259,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: switch (_selectedTab) {
           0 => _buildHomeBody(context),
           1 => const BrowseScreen(),
+          3 => SavedScreen(
+              onBrowseTap: () => setState(() => _selectedTab = 1),
+            ),
           _ => _buildPlaceholderTab(context),
         },
       ),

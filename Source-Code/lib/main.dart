@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/home_screen.dart';
+import 'state/saved_measurements_store.dart';
 import 'theme/measora_theme.dart';
 
 void main() {
@@ -16,6 +17,7 @@ class MeasoraApp extends StatefulWidget {
 
 class _MeasoraAppState extends State<MeasoraApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  final SavedMeasurementsStore _savedStore = SavedMeasurementsStore();
 
   void _toggleTheme() {
     setState(() {
@@ -25,16 +27,25 @@ class _MeasoraAppState extends State<MeasoraApp> {
   }
 
   @override
+  void dispose() {
+    _savedStore.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Measora',
-      debugShowCheckedModeBanner: false,
-      theme: MeasoraTheme.light(),
-      darkTheme: MeasoraTheme.dark(),
-      themeMode: _themeMode,
-      home: HomeScreen(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
+    return SavedMeasurementsScope(
+      store: _savedStore,
+      child: MaterialApp(
+        title: 'Measora',
+        debugShowCheckedModeBanner: false,
+        theme: MeasoraTheme.light(),
+        darkTheme: MeasoraTheme.dark(),
+        themeMode: _themeMode,
+        home: HomeScreen(
+          isDarkMode: _themeMode == ThemeMode.dark,
+          onToggleTheme: _toggleTheme,
+        ),
       ),
     );
   }

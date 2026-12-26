@@ -66,9 +66,20 @@ void main() {
     );
     expect(find.text('Used in Daily Life'), findsOneWidget);
 
-    // Return home and open the Browse tab.
+    // Save the measurement to the personal collection.
+    await tester.tap(find.byTooltip('Save to collection'));
+    await tester.pumpAndSettle();
+
+    // Return home and open the Saved tab to verify the item is listed.
     await tester.pageBack();
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Collection'), findsOneWidget);
+    expect(find.text('1 measurement saved'), findsOneWidget);
+    expect(find.text('Royal Cubit'), findsOneWidget);
+
+    // Open the Browse tab directly from Saved.
     await tester.tap(find.text('Browse'));
     await tester.pumpAndSettle();
     expect(find.text('Length'), findsOneWidget);

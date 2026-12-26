@@ -75,3 +75,9 @@ Add region tags so learners can explore measurements from different communities.
 ```text
 Create filters for region,measurement type, and historical period.
 ```
+
+## Prompt 13 — 2026-12-26T13:02:25+05:30
+
+```text
+Let users save measurements to a personal collection.
+```
